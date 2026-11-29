@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ein Weihnachtskrimi in 24 Türchen: Wer brachte den Hotelier der Silbertanne zum Schweigen?">
+<meta name="theme-color" content="#0d171e">
+<title>Das Schweigen der Standuhr – Ein Weihnachtskrimi in 24 Türchen</title>
+<style>
+/* Schriften lokal (SIL Open Font License), kein Abruf bei Google */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/lora-latin.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lora-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/special-elite-latin.woff2) format('woff2')}
+:root{
+  --night:#0d171e; --night2:#1a2b36;
+  --brass:#d7b25c; --brass2:#f0d58c;
+  --paper:#f5efe1; --manila:#ecdcb2; --index:#e7e4da;
+  --ink:#231c15; --mute:#5a5043;
+  --blood:#9b2222; --wine:#7b2a2a;
+  --cork:#94704b; --wood:#3b2716;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --type:'Special Elite','Courier New',monospace;
+  --fs:20px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);overflow-x:clip}
+body{margin:0;min-height:100vh;color:#efe8d6;font-family:'Lora',Georgia,serif;line-height:1.6;padding:24px 16px 60px;overflow-x:clip;
+  background:
+    radial-gradient(70% 45% at 50% 0%,rgba(215,178,92,.13),transparent 70%),
+    radial-gradient(120% 80% at 50% 120%,rgba(0,0,0,.6),transparent 60%),
+    linear-gradient(#13222c,#0b141a 60%,#080e12)}
+body:has(dialog[open]){overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--brass2);outline-offset:3px}
+
+/* ---------- Kopf ---------- */
+header.top{text-align:center}
+.case{display:inline-block;margin:0 0 14px;padding:4px 14px;font-family:var(--type);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass2);border-top:1px solid rgba(215,178,92,.5);border-bottom:1px solid rgba(215,178,92,.5)}
+.scene{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-bottom:6px}
+.candle{width:16px;height:50px;border-radius:3px;background:linear-gradient(90deg,#b9b09a,#f1ead8,#b9b09a);position:relative;opacity:.45}
+.candle:nth-child(2),.candle:nth-child(4){height:40px}
+.candle::before{content:"";position:absolute;left:50%;top:-24px;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff6c8,#ffb83d 60%,transparent 72%);opacity:0}
+.candle::after{content:"";position:absolute;left:50%;top:-3px;width:2px;height:5px;background:#333;margin-left:-1px}
+.candle.lit{opacity:1}
+.candle.lit::before{opacity:1;animation:flick 1.6s infinite alternate ease-in-out;box-shadow:0 0 22px 8px rgba(255,184,61,.3)}
+@keyframes flick{to{transform:scale(.88,1.08) rotate(-3deg)}}
+.clock{width:96px;height:96px;margin:0 6px;filter:drop-shadow(0 0 18px rgba(240,213,140,.25)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.clock .pend{transform-origin:50px 0;animation:pend 2s ease-in-out infinite alternate}
+@keyframes pend{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.02;margin:12px 0 6px;color:var(--brass2);text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.sub{margin:0;font-size:1.1rem;color:#dfe5e6}
+.hotel{margin:6px 0 0;font-style:italic;color:#a9bbc0;font-size:.92rem}
+.stamp{display:inline-block;font-family:var(--type);text-transform:uppercase;letter-spacing:.14em;color:#e0574f;border:3px double #e0574f;border-radius:4px;padding:3px 12px;transform:rotate(-5deg);opacity:.9}
+.tools{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.tbtn{font-weight:600;font-size:.92rem;color:var(--brass2);background:rgba(13,23,30,.55);border:1.5px solid rgba(215,178,92,.75);border-radius:40px;padding:10px 22px 10px 18px;cursor:pointer;min-height:50px;display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s,border-color .2s}
+.tbtn svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tbtn:hover{background:var(--brass);color:var(--night);border-color:var(--brass)}
+.countdown{margin-top:14px;color:var(--brass2);font-weight:600;font-size:1rem}
+.countdown:empty{display:none}
+
+
+.previewbar{margin:28px auto -6px;padding:10px 16px;background:var(--paper);color:var(--ink);border-radius:4px;font-family:var(--type);font-size:.82rem;text-align:center;transform:rotate(.4deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.previewbar button{margin:6px 0 0 8px;font-family:'Lora',serif;font-weight:600;font-size:.8rem;background:var(--night);color:var(--brass2);border:0;border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+
+/* ---------- Ermittlungstafel ---------- */
+.board{position:relative;margin-top:34px;border:14px solid var(--wood);border-radius:6px;padding:26px 20px 26px;
+  background-color:var(--cork);
+  background-image:
+    radial-gradient(rgba(55,32,12,.38) 1px,transparent 1.6px),
+    radial-gradient(rgba(255,232,190,.2) 1px,transparent 1.6px),
+    radial-gradient(rgba(70,42,18,.25) 2px,transparent 2.6px);
+  background-size:7px 7px,11px 11px,23px 23px;background-position:0 0,3px 5px,9px 2px;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 0 60px rgba(30,15,0,.55),0 0 0 2px #5b3e24,0 22px 50px rgba(0,0,0,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 18px}
+@media(max-width:780px){.calendar{grid-template-columns:repeat(4,1fr);gap:18px 12px}.board{padding:18px 12px 20px;border-width:10px}}
+@media(max-width:460px){.calendar{grid-template-columns:repeat(3,1fr)}.vtip{display:none}.lbl{font-size:.52rem;letter-spacing:.04em}}
+
+.slot{position:relative;aspect-ratio:1/1;perspective:900px;transform:rotate(var(--r,0deg))}
+/* Pinnnadel */
+.slot::before{content:"";position:absolute;z-index:4;top:4px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a80,#c62828 45%,#7a1010);box-shadow:2px 4px 4px rgba(0,0,0,.45);pointer-events:none}
+.slot:nth-child(3n+2)::before{background:radial-gradient(circle at 35% 30%,#fff3c4,#d7b25c 45%,#7d5f1c)}
+
+/* Rückseite: das „Fach“ hinter der Karte */
+.inside{position:absolute;inset:0;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  background:linear-gradient(160deg,var(--night2),var(--night));border:2px solid var(--brass);color:var(--brass2);text-align:center;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.inside .ie{display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;font-size:1.45rem;line-height:1;background:radial-gradient(circle at 40% 35%,#fbf6e8,var(--manila));box-shadow:0 0 0 2px var(--brass),0 3px 8px rgba(0,0,0,.5)}
+.inside .in{font-family:var(--type);font-size:.68rem;letter-spacing:.06em;margin-top:6px}
+.inside small{font-family:var(--type);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#f08a80;border:2.5px double #e0574f;border-radius:3px;padding:1px 6px;transform:translateX(-50%) rotate(-4deg);position:absolute;left:50%;bottom:9px;white-space:nowrap}
+.inside:hover{border-color:var(--brass2);background:linear-gradient(160deg,#243a48,var(--night2))}
+
+/* Vorderseite: Karteikarte */
+.door{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:none;border-radius:4px;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.6,-.1,.3,1.2),opacity .3s}
+.face{position:absolute;inset:0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:40px;color:var(--ink);
+  background:
+    linear-gradient(transparent 40px,rgba(155,34,34,.55) 40px 42px,transparent 42px),
+    repeating-linear-gradient(transparent 0 17px,rgba(60,90,140,.13) 17px 18px),
+    var(--paper);
+  box-shadow:0 7px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.08),inset 0 -14px 24px rgba(120,90,40,.12)}
+.slot:nth-child(4n+2) .face{background:linear-gradient(transparent 40px,rgba(155,34,34,.5) 40px 42px,transparent 42px),var(--manila)}
+.slot:nth-child(4n+3) .face{background:linear-gradient(transparent 40px,rgba(155,34,34,.5) 40px 42px,transparent 42px),repeating-linear-gradient(transparent 0 17px,rgba(60,90,140,.13) 17px 18px),var(--index)}
+.lbl{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--type);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.num{font-family:var(--serif);font-weight:700;font-variant-numeric:lining-nums;font-size:clamp(2.2rem,6vw,3rem);line-height:1;color:var(--ink)}
+.vote-door .lbl{color:var(--blood);font-weight:700}
+.vote-door .face{box-shadow:0 7px 14px rgba(0,0,0,.5),inset 0 0 0 3px rgba(155,34,34,.75),inset 0 0 0 6px rgba(255,255,255,.5)}
+.vtip{position:absolute;left:50%;bottom:7px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;line-height:1.25;font-family:var(--type);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blood);border:2px double var(--blood);border-radius:3px;padding:0 6px;opacity:.9}
+.door:hover:not([disabled]){transform:rotateY(-14deg)}
+.slot.open .door{transform:rotateY(-115deg);opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.6,-.1,.3,1.2),opacity .35s ease .55s}
+.slot.swing{clip-path:inset(0 round 4px);z-index:2}
+.slot:has(.door:focus-visible){outline:3px solid var(--brass2);outline-offset:4px;border-radius:6px}
+.door:focus-visible{outline:none}
+.slot.locked .face{filter:grayscale(.45) brightness(.72)}
+.slot.locked .face::after{content:"🔒";position:absolute;left:6px;top:4px;font-size:.75rem;opacity:.7}
+.slot.today::after{content:"";position:absolute;inset:-6px;border-radius:8px;box-shadow:0 0 0 4px rgba(255,200,80,.85),0 0 26px 6px rgba(255,184,61,.5);pointer-events:none;animation:glow 2s infinite ease-in-out}
+@keyframes glow{50%{opacity:.35}}
+.slot.shake .door{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* Notiz unter der Tafel */
+.memo{max-width:640px;margin:30px auto 0;padding:16px 22px 16px 56px;position:relative;background:var(--paper);color:var(--ink);border-radius:3px;font-size:.92rem;transform:rotate(-.6deg);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.memo::before{content:"🔎";position:absolute;left:16px;top:14px;font-size:1.3rem}
+.memo b{font-family:var(--type);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--blood);display:block;font-size:.8rem}
+
+/* ---------- Akte (Dialog) ---------- */
+dialog{padding:0;border:0;background:transparent;color:var(--ink);width:min(780px,100% - 24px);max-width:none;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;border-radius:6px}
+dialog::backdrop{background:rgba(4,8,11,.82);backdrop-filter:blur(2px)}
+dialog[open]{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.card{position:relative;background:var(--paper);border:3px solid var(--brass);border-radius:6px;padding:0 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.card-head{position:relative;text-align:center;margin:0 -30px 22px;padding:22px 64px 18px;color:var(--brass2);overflow:hidden;
+  background:linear-gradient(var(--night2),var(--night));border-bottom:3px solid var(--brass)}
+.kicker{font-family:var(--type);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#c9d3d6}
+.emoji{font-size:2.6rem;line-height:1.2;margin-top:6px}
+.card h2{font-family:var(--serif);font-weight:700;font-size:2rem;line-height:1.12;margin:4px 0 6px;color:var(--brass2)}
+.when{display:inline-block;font-size:.82rem;color:#e7ecee;background:rgba(255,255,255,.08);border:1px solid rgba(215,178,92,.4);border-radius:20px;padding:3px 12px}
+.pic{margin:0 0 22px}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid rgba(35,28,21,.25);box-shadow:0 8px 18px rgba(0,0,0,.25);background:var(--manila)}
+.body p{margin:0 0 14px;font-size:1.05rem;line-height:1.75}
+.body > p:first-child::first-letter{font-family:var(--serif);font-weight:700;float:left;font-size:3.3em;line-height:.85;padding:6px 8px 0 0;color:var(--wine)}
+.body .say{padding-left:14px;border-left:3px solid rgba(155,34,34,.35)}
+/* Sprecher-Zeilen */
+.line{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}
+.line .avs{flex:none;display:flex;flex-direction:column;align-items:center}
+.line .av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2.5px solid var(--c);background:var(--manila);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.line .av+.av{margin-top:-10px;border-color:var(--c2)}
+.line .txt{flex:1;min-width:0;border-left:3px solid var(--c);padding-left:12px}
+.line .who{display:block;font-family:var(--type);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:1px 0 2px}
+.line .who i{font-style:normal;color:var(--c2)}
+.body .line p{margin:0}
+.x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:2px solid var(--brass);background:var(--night);color:var(--brass2);font-size:1.5rem;cursor:pointer;z-index:3;line-height:1}
+.x:hover{background:var(--night2)}
+.btn{font-weight:600;background:var(--wine);color:#fff;border:0;border-radius:8px;padding:12px 28px;cursor:pointer;min-height:50px;font-size:1rem}
+.btn:hover{background:#913434}
+.foot{text-align:center;margin-top:22px}
+
+.qbox{position:relative;background:#fbf3c9;border-radius:2px;padding:16px 18px 14px 18px;margin:24px 4px 18px;transform:rotate(-.5deg);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.qbox::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(235,225,195,.85);transform:rotate(2deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.qbox b{display:block;font-family:var(--type);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--blood);font-size:.85rem;margin-bottom:4px}
+
+.vote{margin-top:24px;border:2px solid var(--wine);border-radius:8px;padding:18px 18px 14px;background:#fbf7ec}
+.vote h3{font-family:var(--serif);font-size:1.6rem;margin:0 0 4px;color:var(--wine)}
+.vote > p{font-size:.92rem!important;margin:0 0 12px!important;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.opt{display:block;width:100%;text-align:left;font-weight:600;background:#fff;color:var(--ink);border:2px solid #cbbf9f;border-radius:8px;padding:12px 14px;cursor:pointer;min-height:56px}
+.opt:hover{border-color:var(--wine)}
+.opt.chosen{background:var(--wine);color:#fff;border-color:var(--wine)}
+.opt.chosen::after{content:" ✓"}
+.opt small{font-weight:400;opacity:.85;display:block;font-size:.78rem;font-style:italic}
+.vres{margin-top:12px;font-weight:600;color:var(--wine)}
+
+.tips{position:relative;margin-top:24px;background:var(--night);color:#efe8d6;border-radius:8px;padding:18px 20px;overflow:hidden}
+.tips h3{margin:0 0 8px;font-family:var(--serif);font-size:1.6rem;color:var(--brass2)}
+.tips ul{margin:0;padding-left:1.2em}.tips li{margin:4px 0}
+.ok{color:#9fe0a8;font-weight:600}.no{color:#f0a0a0;font-weight:600}
+
+.group{font-family:var(--type);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blood);margin:6px 0 12px;padding-bottom:4px;border-bottom:2px solid var(--blood)}
+.group:not(:first-child){margin-top:26px}
+.person{display:flex;align-items:center;gap:18px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px dashed #cdbf9e}
+.portrait{flex:0 0 160px;width:160px;height:120px;object-fit:cover;border-radius:4px;border:2px solid var(--brass);box-shadow:0 6px 12px rgba(0,0,0,.25);background:var(--manila)}
+@media(max-width:560px){.person{flex-direction:column;text-align:center}.portrait{flex:none;width:100%;max-width:320px;height:auto;aspect-ratio:4/3}}
+.person b{font-size:1.05rem}.person span{color:var(--mute);font-size:.82rem;display:block;font-style:italic}
+.person p{margin:4px 0 0!important;font-size:.95rem!important;line-height:1.55!important}
+
+.toast{position:fixed;left:50%;bottom:22px;z-index:20;transform:translate(-50%,160px);background:var(--paper);color:var(--ink);font-weight:600;padding:12px 20px;border-radius:6px;border-left:6px solid var(--blood);transition:transform .35s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+
+footer{text-align:center;color:#93a6ac;margin-top:26px;font-size:.8rem}
+
+@media(max-width:560px){
+  .card{padding:0 18px 22px}.card-head{margin:0 -18px 18px;padding:20px 56px 16px}
+  .card h2{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="top">
+  <p class="case">Kriminalpolizei · Akte „Silbertanne“ · Az. 24-12/1930</p>
+  <div class="scene" id="candles">
+    <div class="candle"></div><div class="candle"></div>
+    <svg class="clock" viewBox="0 0 100 130" aria-hidden="true">
+      <rect x="18" y="86" width="64" height="44" rx="4" fill="#3b2716" stroke="#d7b25c" stroke-width="3"/>
+      <g class="pend"><line x1="50" y1="86" x2="50" y2="116" stroke="#d7b25c" stroke-width="2"/><circle cx="50" cy="118" r="7" fill="#f0d58c" stroke="#a07c2c" stroke-width="2"/></g>
+      <circle cx="50" cy="46" r="43" fill="#f5efe1" stroke="#d7b25c" stroke-width="6"/>
+      <circle cx="50" cy="46" r="36" fill="none" stroke="#231c15" stroke-width="1"/>
+      <g stroke="#231c15" stroke-width="2.5" stroke-linecap="round">
+        <line x1="50" y1="12" x2="50" y2="19"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(30 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(60 50 46)"/>
+        <line x1="50" y1="12" x2="50" y2="19" transform="rotate(90 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(120 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(150 50 46)"/>
+        <line x1="50" y1="12" x2="50" y2="19" transform="rotate(180 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(210 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(240 50 46)"/>
+        <line x1="50" y1="12" x2="50" y2="19" transform="rotate(270 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(300 50 46)"/><line x1="50" y1="12" x2="50" y2="16" transform="rotate(330 50 46)"/>
+      </g>
+      <line x1="50" y1="46" x2="50" y2="26" stroke="#231c15" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="50" y1="46" x2="50" y2="17" stroke="#9b2222" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="50" cy="46" r="4" fill="#231c15"/>
+    </svg>
+    <div class="candle"></div><div class="candle"></div>
+  </div>
+  <h1>Das Schweigen der Standuhr</h1>
+  <p class="sub">Ein Weihnachtskrimi in 24 Türchen</p>
+  <p class="hotel">Tatort: Landhotel „Silbertanne“ in Eschbach · Dezember 1970</p>
+  <div class="countdown" id="countdown"></div>
+  <div class="tools">
+    <button class="tbtn" id="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5"/></svg>Die Beteiligten</button>
+    <button class="tbtn" id="fbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5.2 14h7.6"/><path d="M15.5 19l3-7.5h.6l3 7.5M16.6 16.5h4.4"/></svg><span id="fbtn-t">Schrift: normal</span></button>
+  </div>
+</header>
+
+<div class="previewbar" id="previewbar" hidden><span id="previewtext"></span><button id="resetbtn">Alle Türen wieder schließen</button></div>
+
+<main class="board" aria-labelledby="boardtitle">
+  <h2 class="sr" id="boardtitle">Ermittlungstafel mit 24 Türchen</h2>
+  <div class="calendar" id="calendar"></div>
+</main>
+
+<aside class="memo">
+  <b>Hinweis der Ermittler</b>
+  Öffnen Sie jeden Tag eine Akte. Hinter den Türchen 6, 13 und 20 (Adventssonntage) dürfen Sie Ihren Verdacht abgeben: Wer ist der Mörder?
+</aside>
+<footer>Frohe Weihnachten – und viel Spürsinn!</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="m-title">
+  <div class="card">
+    <button class="x" id="m-x" aria-label="Schließen">×</button>
+    <div class="card-head">
+      <div class="kicker" id="m-kicker"></div>
+      <div class="emoji" id="m-emoji" aria-hidden="true"></div>
+      <h2 id="m-title"></h2>
+      <div class="when" id="m-when"></div>
+    </div>
+    <figure class="pic" id="m-fig" hidden><img id="m-img" alt="" decoding="async"></figure>
+    <div class="body" id="m-body"></div>
+    <div class="foot"><button class="btn" id="m-close">Akte schließen</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* true = Vorschau (alle Türen offen), false = echter Kalender (Türen ab ihrem Datum) */
+const ALLE_TUEREN_OFFEN = false;
+
+const MOERDER = "Marlene Ostermann";
+const VERDAECHTIGE = [
+  ["Gisela Lindner","die Hausherrin"],["Katja Lindner","die Tochter"],["Dr. Konrad Falk","der Landarzt"],
+  ["Rüdiger Hahn","der Bauunternehmer"],["Marlene Ostermann","die Organistin"],["Frieda Kessel","die Haushälterin"],["Jonas Weber","der Küchenchef"]
+];
+/* Abstimmung: Türchen -> Adventssonntag */
+const VOTES = {6:"2. Advent",13:"3. Advent",20:"4. Advent"};
+
+const PERSONEN = [
+ ["Hubertus Lindner, 72","der Gastgeber","Groß, hager, silberweißes Haar, Hornbrille an einer Kordel, tannengrüne Samtweste. Theatralisch, großzügig und stur. Seit über vierzig Jahren führt er das Hotel, in dem er geboren wurde."],
+ ["Gisela Lindner, 69","die Hausherrin","Schlank, aufrecht, kühle blaue Augen. Beherrscht, trocken und auf ihre Weise loyal. Sie führt das Haus seit Jahrzehnten im Hintergrund."],
+ ["Katja Lindner, 43","die Tochter","Tüchtig, ungeduldig, sarkastisch. Sie führt das Hotel faktisch und will es wirtschaftlich retten, notfalls gegen den Willen ihres Vaters."],
+ ["Dr. Konrad Falk, 71","der Landarzt","Kräftig, weißer Vollbart, Lodenjanker. Warmherzig, gemütlich und konfliktscheu. Seit über vierzig Jahren Arzt in Eschbach, er kennt Hubertus’ Medikamente."],
+ ["Rüdiger Hahn, 69","der Bauunternehmer","Massig, rotes Gesicht, Siegelring. Laut und jovial, knauserig mit Gefühlen. Früher Bürgermeister, seit Jahrzehnten Hubertus’ Freund und Rivale. Am Heiligabend soll er Ehrenbürger von Eschbach werden."],
+ ["Marlene Ostermann, 66","die Organistin","Zierlich, silberne Locken, moosgrüner Wollmantel, eine schwere lederne Notenmappe immer dabei. Sanft, belesen, humorvoll. Ihr Mann Walter, ein Sägewerksbesitzer, starb 1959."],
+ ["Frieda Kessel, 82","die Haushälterin","Klein, hager, grauer Dutt, klirrendes Schlüsselbund. Seit fast fünfzig Jahren in der Silbertanne. Barsch, herzlich und abergläubisch."],
+ ["Jonas Weber, 39","der Küchenchef","Groß, dunkles Haar, ruhige Hände mit alten Brandnarben. Wortkarg, aufmerksam, verlässlich. Er kam im August in die Silbertanne."],
+ ["Irene Sommer, 58","Hauptkommissarin","Erfahren, groß, zurückhaltend. Grüner Daunenmantel, Strickmütze mit Bommel, Zitronentee ohne alles."],
+ ["Tobias Yilmaz, 31","Oberkommissar","Freundlich, aufmerksam, Lebkuchen-Fan. Er stellt Fragen, die andere vermeiden."],
+ ["Anton Hessel, 81","Polizeihauptmeister a. D.","Er hat 1930 die damalige Akte angelegt und nie ganz mit dem Fall abgeschlossen."]
+];
+
+const DOORS = [
+{e:"🕰️",w:"Samstag, 19. Dezember, 14:30 Uhr",t:"Das Schweigen der Standuhr",s:[
+"Es schneite seit dem Mittag, und Katja Lindner hatte aufgehört, die Flocken zu zählen. In der Halle der Silbertanne roch es nach Tannenreisig, Bienenwachs und nassen Wollmänteln. Im Kamin knackte ein Buchenscheit.",
+"Die Tür flog auf. Rüdiger Hahn kam hereingestampft, die Pelzmütze voller Schnee, hinter ihm Dr. Falk mit seiner Arzttasche.",
+"„Katja, Mädchen! Wo steckt der Alte?“",
+"„Im Arbeitszimmer. Und er will seine Ruhe.“ Sie hielt ihnen die Schlüssel hin. „Doktor, Sie haben Zimmer vier. Rüdiger, du Gartenzimmer zwei. Gartenzimmer eins ist für Frau Ostermann.“",
+"Rüdiger klopfte sich den Schnee von den Schultern und sah zur Standuhr hinüber. „Tickt die Alte Dame noch?“",
+"„Tickt schon. Nur schlagen darf sie nachts nicht mehr. Seit diesem Herbst gibt es einen Messinghebel, und ab zehn ist Ruhe. Die Gäste haben sich über die Nachtschläge beschwert.“",
+"Frieda kam mit einem Tablett aus der Küche. „Ein Haus, in dem die Uhr nicht schlägt, hat kein Herz“, brummte sie.",
+"Falk lächelte müde. „Man gewöhnt sich an alles.“ Er zog eine cremefarbene Karte aus der Manteltasche und gab sie Katja. Es war Hubertus’ Handschrift. Am Heiligabend, stand dort, werde er erzählen, was in der Nacht zum 25. Dezember 1930 am Mühlenteich wirklich geschehen sei.",
+"Katja wurde blass. „Davon weiß ich nichts.“",
+"Rüdiger hatte seine Karte längst zusammengeknüllt. „Ausgerechnet jetzt“, sagte er. „Am Heiligabend ernennt mich das Dorf zum Ehrenbürger, und der Alte holt Gespenster aus dem Teich.“ Sein Lachen kam eine Spur zu laut.",
+"Draußen fiel der Schnee, als wollte er das ganze Tal zudecken."]},
+{e:"🍵",w:"Samstag, 19. Dezember, 16:30 Uhr",t:"Marlenes Wintertee",s:[
+"Mit dem Vier-Uhr-Bus kam Marlene Ostermann, die Wangen rot von der Kälte, die schwere Notenmappe an die Brust gedrückt wie ein Kind. Frieda öffnete ihr die Tür und nahm ihr den Mantel ab.",
+"„Du bist dünner geworden“, sagte Frieda.",
+"„Und du älter“, sagte Marlene. „Ist ja auch kein Verbrechen.“ Sie lachten beide. Es klang, als täten sie es aus Gewohnheit.",
+"Im Flur zog Marlene ein Leinensäckchen aus der Manteltasche. „Der Wintertee für Hubertus. Pfefferminze, Melisse, Schafgarbe, ein bisschen Thymian. Er trinkt ihn jeden Abend.“",
+"Frieda wog das Säckchen in der Hand. „Das ist schon das dritte in diesem Advent. Die ersten beiden hast du mir mit der Post an die Rezeption geschickt, sie sind am Fünften und am Zwölften angekommen. Der Doktor erlaubt ihm nur eine Tasse. Ich fülle es nachher obenauf in die Zinndose, wie immer. Das leere Säckchen hebe ich auf, das Leinen ist zu schade zum Wegwerfen.“",
+"Marlene sah zu, wie das Säckchen im Küchenschrank verschwand. Dann fragte sie nach Jonas.",
+"Er stand am Herd und rührte in einer Soße. Sie blieb in der Tür stehen und sah ihm zu: die ruhigen Hände mit den alten Narben, die Art, wie er den Löffel hielt.",
+"„Frieda sagt, der Zimt im Stollenteig sei von Ihnen“, sagte er, ohne sich umzudrehen. „Den mochte meine Mutter auch.“",
+"Marlene lächelte. „Ihre Mutter?“",
+"„Die, die mich großgezogen hat. Sie ist vor sechs Jahren gestorben.“",
+"„Das tut mir leid.“",
+"„Danke.“ Er probierte die Soße. „Sie hätte Sie gemocht.“",
+"Im Kaminzimmer war die Kaffeetafel gedeckt, in der Mitte stand der Adventskranz. Hubertus erschien in seiner grünen Samtweste, als Rüdiger gerade nach den Streichhölzern griff.",
+"„Die vierte Kerze zündet man nicht vor dem Sonntag.“",
+"Marlene lächelte. „Der Sonntag beginnt um Mitternacht.“",
+"Hubertus küsste ihr die Hand. „Dann hast du ab null Uhr mein Einverständnis.“ Für einen Augenblick lächelte er. Dann wurde sein Gesicht ernst. „Heiligabend, Marlene. Du weißt, wie lange ich gewartet habe.“ Er sagte es leise, nur für sie. „Ich gebe dir bis dahin Zeit, es ihm selbst zu sagen. Sonst tue ich es.“",
+"Sie antwortete nicht und griff nach der Sahne. Am anderen Ende der Tafel hatte Hubertus inzwischen Rüdiger am Ärmel erwischt. „Du auch, Rüdiger. Heiligabend.“ Rüdiger lachte, eine Spur zu laut.",
+"Nach dem Kaffee trug Frieda den Adventskranz hinüber ins Arbeitszimmer, wo er jeden Abend auf Hubertus’ Schreibtisch stand.",
+"Später, als alle aufstanden, rutschte die Notenmappe vom Stuhl. Das schmale Seitenfach sprang auf. Jonas, der gerade Stollen nachlegte, sah den Rand eines vergilbten Fotos: ein junger Mann neben einer Frau mit hellen Locken. Marlene schloss das Fach, bevor er genauer hinsehen konnte.",
+"„Alte Noten“, sagte sie, obwohl niemand gefragt hatte. Für einen Moment sah sie aus, als wäre ihr kalt."]},
+{e:"🍷",w:"Samstag, 19. Dezember, 19:15 Uhr",t:"Gelb wie Bernstein",s:[
+"Dr. Falk liebte Rehrücken, aber heute schmeckte er ihm nicht. Hubertus hielt sein Weinglas gegen die Kerzen.",
+"„Seht ihr das auch? Um jede Flamme liegt ein gelber Hof. Als hätte jemand die ganze Welt in Honig getaucht.“",
+"Falk horchte auf. Gelbsehen, Übelkeit, ein unruhiges Herz: Das waren die klassischen Zeichen. Er hatte Hubertus im November die Digitoxin-Dosis erhöht. Vielleicht zu großzügig. Er sagte nichts.",
+"Am anderen Ende der Tafel stritten Hubertus und Katja über ihre Gespräche mit einer Hotelgruppe.",
+"„Wir reden Heiligabend darüber.“",
+"„Nein, Papa. Wir reden, wenn es ums Hotel geht, und das ist jetzt.“",
+"Gisela bat um Ruhe. Rüdiger lachte an den falschen Stellen.",
+"Nach dem Nachtisch klopfte Hubertus an sein Glas.",
+"„Marlene, bleibst du noch einen Augenblick? Es geht um die Musik für Heiligabend.“",
+"Die anderen gingen. Falk zog sich in die Bibliothek zurück, Gisela folgte ihm wenig später, ohne ihn anzusehen. Durch die halb offene Tür sah er Hubertus und Marlene am Tisch sitzen, die Köpfe dicht beieinander. Um Musik ging es in dem Gespräch nicht."]},
+{e:"🔔",w:"Samstag, 19. Dezember, 22:00 Uhr bis Sonntag, 20. Dezember, 01:00 Uhr",t:"Zwölf Schläge",s:[
+"Um zehn legte Frieda den Messinghebel um. Das Pendel der Standuhr lief weiter, doch kein Laut kam mehr aus dem Gehäuse. Sie prüfte die Haustür und die Küchentür. Die Terrassentür des Arbeitszimmers ließ sie zu. Ob sie später geöffnet wurde, entschied Hubertus selbst.",
+"Um Viertel vor elf brachte sie ihm den Nachttee. Er saß im Ohrensessel, die Brille auf der Stirn.",
+"„Hast du ihn stark gemacht?“",
+"„Wie immer.“",
+"„Am Heiligabend habe ich etwas zu erzählen.“ Er sah sie an. „Vielleicht muss ich es gar nicht mehr.“",
+"Frieda sah, wie blass er war. „Soll ich den Doktor holen?“",
+"„Noch nicht.“ Es klang, als wolle er keinen Widerspruch hören. Sie zögerte, doch er winkte sie mit einer müden Handbewegung fort.",
+"Sie war schon an der Tür, als er sie zurückrief und ihr einen versiegelten Umschlag reichte. „Für Jonas. Wenn mir etwas zustößt, gibst du ihn ihm am Heiligabend. Nicht früher, Frieda.“ Sie steckte ihn in die Schürzentasche und ging.",
+"Um Mitternacht stand sie noch einmal in der Halle, weil sie keine Ruhe fand. Die Standuhr schwieg. Aus dem Arbeitszimmer drangen zwölf dumpfe Schläge, die Kaminuhr. Frieda konnte nicht wissen, dass im selben Augenblick jemand über die Terrasse hereinkam.",
+"Später, in ihrer Kammer über dem Arbeitszimmer, hörte sie durch den Fußboden einen einzelnen Schlag. Dann war das Haus still."]},
+{e:"🕯️",w:"Sonntag, 20. Dezember, 06:45 Uhr",t:"Die vierte Kerze",s:[
+"Frieda öffnete leise die Tür zum Arbeitszimmer. Auf dem Schreibtisch brannte die vierte Kerze des Adventskranzes. Hubertus saß im Ohrensessel, den Kopf zur Seite geneigt, die Hände im Schoß.",
+"„Hubertus?“",
+"Sie berührte seinen Hals und zog die Hand zurück. Sie schrie nicht. Sie riss an der Klingelschnur, bis das ganze Haus wach war. Katja kam im Morgenmantel, Falk mit seiner Tasche. Er suchte den Puls.",
+"„Seit Stunden“, sagte er. „Das Herz.“",
+"Katja starrte auf die Kerze. „Mein Vater hätte die nie mitten in der Nacht angezündet.“",
+"Frieda sagte nichts. Katja entdeckte den offenen Safe. Das Fach war leer.",
+"„Vor zwei Tagen hat Papa gesagt, alles für Heiligabend liege im Safe“, sagte sie. „Was, wollte er nicht verraten.“",
+"Falk setzte schon an, den Tod als natürlich zu bescheinigen. Katja ließ ihn nicht ausreden. „Sie schreiben gar nichts. Ich rufe die Polizei.“",
+"Frieda trat an den Schreibtisch und blies die vierte Kerze aus. Es war halb acht, und draußen schneite es noch immer."]},
+{e:"❄️",w:"Sonntag, 20. Dezember, 14:10 Uhr",t:"Ein Sonntag ohne Straße",s:[
+"Die Landstraße war dicht. Ein Räumfahrzeug steckte im Graben, die Telefonleitung knisterte. Eine Pistenraupe brachte Hauptkommissarin Irene Sommer und Oberkommissar Tobias Yilmaz zur Silbertanne.",
+"„Ich hasse Berge, auf denen Schnee liegt“, murmelte Yilmaz.",
+"Sommer ließ alle im Kaminzimmer zusammenrufen. „Hubertus’ Tod könnte zunächst natürlich wirken. Doch der geöffnete Safe und eine Kerze, die mitten in der Nacht angezündet wurde, lassen Fragen offen. Wir behandeln das Arbeitszimmer deshalb als möglichen Tatort. Bitte bleiben Sie im Haus und halten Sie sich für Befragungen bereit.“",
+"Rüdiger verschränkte die Arme. „Wir sind also alle verdächtig?“",
+"„Im Moment sind Sie alle Zeugen“, sagte Sommer. „Das kann sich ändern.“",
+"Sie trank den Zitronentee, den Frieda ihr brachte, und ließ den Blick durch die Runde gehen. Gisela saß kerzengerade da, als wäre das Ganze eine Kirchenversammlung. Katja kaute am Daumennagel. Rüdiger starrte aus dem Fenster. Falk putzte seine Brille, schon zum dritten Mal. Marlene hielt die Tasse mit beiden Händen und sah in den Tee. Niemand hielt Sommers Blick lange genug stand."],
+ q:"Wer erscheint Ihnen bisher am verdächtigsten, und warum? Achten Sie darauf, wer etwas verschweigt und wer sich auffällig verhält."},
+{e:"🔍",w:"Sonntag, 20. Dezember, 15:30 Uhr",t:"Die Spurensuche",s:[
+"Das Arbeitszimmer roch nach kaltem Rauch, Bienenwachs und Kräutern. Sommer sah sich Sessel, Kamin und Schreibtisch an. Von der vierten Kerze stand nur noch ein Stumpf im Wachs. Frieda hatte sie um halb acht ausgeblasen, nachdem Falk den Tod festgestellt hatte. Sommer hielt eine neue Kerze aus der Schachtel daneben. Sechs Zentimeter fehlten.",
+"Yilmaz kniete vor dem Safe. „Keine Einbruchsspuren. Der Safe wurde offenbar mit der richtigen Kombination geöffnet. Jemand kannte sie, oder Hubertus hat sie weitergegeben.“",
+"Sommer ging zur Terrassentür. Der Riegel war zurückgeschoben, an der Schwelle zog sich ein Rand aus Schmelzwasser. „Von innen zurückgeschoben. Das allein sagt noch nicht, ob jemand selbst hereinkam oder eingelassen wurde.“ Yilmaz pinselte den Riegel mit Pulver ein und sicherte ein paar Abdrücke.",
+"Dann trat er hinaus und kam kopfschüttelnd zurück. „Es hat bis zum Morgen geschneit. Wenn hier jemand gegangen ist, sind die Spuren längst weg.“",
+"„Ist Ihnen in der vergangenen Nacht irgendetwas aufgefallen?“, fragte Sommer.",
+"„Ich habe das Läuten der Kaminuhr aus dem Arbeitszimmer noch bis in die Halle gehört“, sagte Frieda. „Die Standuhr dagegen war sonst im ganzen Haus zu vernehmen.“",
+"„Seit wann schweigt die Standuhr nachts?“",
+"„Seit diesem Herbst. Um zehn lege ich den Messinghebel um.“",
+"„Und wer wusste davon?“",
+"„Falk und Rüdiger haben es bei ihrer Ankunft erfahren. Frau Ostermann kam erst später mit dem Bus. Ob es ihr jemand erzählt hat, weiß ich nicht.“",
+"Sommers Blick fiel auf den Schreibtisch. Dort standen eine kalte Teekanne und die Zinndose. Sie beugte sich vor und roch an der Mischung.",
+"„Wer hat den Tee besorgt?“",
+"„Frau Ostermann“, sagte Frieda.",
+"Sommer ließ die Dose sicherstellen. Frieda holte aus der Küche die leeren Leinensäckchen, die sie immer aufhob, und Sommer ließ auch die mitnehmen."]},
+{e:"📜",w:"Sonntag, 20. Dezember, 19:00 Uhr",t:"Der Entwurf",s:[
+"Zwischen den Rechnungen fand Yilmaz einen handschriftlichen Entwurf. Die Silbertanne sollte zu gleichen Teilen an Katja und Jonas Weber gehen. Darunter stand ein einzelner Satz: Ich schulde ihm, was ich seinem Vater schuldete.",
+"Katja las die Zeilen zweimal, dann schob sie das Blatt ein Stück von sich.",
+"„Jonas Weber? Unser Koch?“ Sie sah zu Sommer. „Er soll die Hälfte des Hotels bekommen? Das kann doch nicht ernst gemeint sein.“ Ihre Stimme wurde schärfer. „Wir stehen kurz davor, den Vertrag mit der Hotelgruppe abzuschließen. Bis Jahresende soll alles unter Dach und Fach sein. Wenn jetzt jemand mit solchen Ansprüchen dazwischenkommt, kann das die ganze Sache gefährden.“",
+"Sie verstummte und schien erst jetzt zu bemerken, wie viel sie preisgegeben hatte.",
+"„Wissen Sie, was Ihr Vater mit dieser Schuld gemeint haben könnte?“, fragte Sommer.",
+"Katja schüttelte den Kopf. Sie wirkte plötzlich verunsichert und schien jedes weitere Wort abzuwägen. Schließlich schwieg sie.",
+"Yilmaz schlug vor, Gisela zu befragen.",
+"Gisela saß bereits in der Bibliothek. Auf Sommers Frage, wer Jonas Weber sei und was es mit der Schuld auf sich habe, überlegte sie einen Moment.",
+"„Jonas Weber ist unser jetziger Koch“, sagte sie schließlich. „Sein leiblicher Vater war Thomas Becker. Er war 1930 Kochlehrling hier im Haus. In der Weihnachtsnacht ist er im Mühlenteich ertrunken.“",
+"„Wie kam es dazu?“, fragte Sommer.",
+"„Damals hieß es, er sei betrunken gewesen und ausgerutscht.“ Gisela strich mit den Fingern über die Armlehne. „Am nächsten Tag hörte ich allerdings, dass es zuvor einen Streit gegeben hatte.“",
+"Sommer hob den Kopf. „Einen Streit?“",
+"„Thomas soll mit Rüdiger im Hof aneinandergeraten sein. Rüdiger hat ihn geschlagen, jedenfalls wurde mir das erzählt.“",
+"„Und was geschah danach?“",
+"„Hubertus hat Rüdiger geglaubt und Thomas aus dem Haus geworfen.“ Gisela hielt kurz inne. „Das hat er mir am nächsten Tag selbst erzählt. Weshalb die beiden gestritten hatten, weiß ich nicht.“",
+"„Waren Sie in jener Nacht im Haus?“",
+"Gisela schüttelte den Kopf. „Nicht die ganze Nacht. Wir hatten zunächst alle beim Weihnachtsfest zusammengesessen, aber später gingen die Leute auseinander. Ich hatte mich nach Mitternacht mit Falk in der Praxis getroffen.“",
+"Aus der Halle drang ein Weihnachtslied herüber. In dem stillen Haus klang es fast wie eine Erinnerung."]},
+{e:"📝",w:"Montag, 21. Dezember, 09:00 Uhr",t:"Jeder war allein",s:[
+"Der Hinweis auf Thomas Becker hatte Fragen aufgeworfen, doch die alte Geschichte um den Kochlehrling lag Jahrzehnte zurück. Für Sommer stand zunächst der Abend vor Hubertus’ Tod im Vordergrund. Dem Teich würde sie nachgehen, sobald sich ein konkreter Anlass ergab.",
+"Sommer ließ sich von jedem schildern, wie der Abend verlaufen war und wann er Hubertus zuletzt gesehen hatte. Rüdiger hatte nach dem Essen noch in der Bar gesessen, Falk war auf sein Zimmer gegangen, Katja hatte sich mit dem Hotelvertrag beschäftigt und Gisela in ihrem Zimmer gelesen. Keiner erwähnte einen weiteren Besuch bei Hubertus, niemand wollte etwas gehört oder gesehen haben, das auf einen ungewöhnlichen Vorfall hindeutete.",
+"Die Aussagen waren knapp, die Abläufe schienen zunächst plausibel. Dennoch blieb Sommer das Gefühl, dass nicht alle den Abend so vollständig schilderten, wie sie ihn erlebt hatten.",
+"Marlene kam zuletzt. Sie drückte die Notenmappe an die Brust. „Ich bin gegen halb zwölf in mein Gartenzimmer gegangen und habe noch gelesen. Um Mitternacht hörte ich die Standuhr schlagen. Danach habe ich das Licht gelöscht.“",
+"Sommer nickte und notierte die Uhrzeit. Marlene hatte keine weiteren Beobachtungen zu machen. Yilmaz hielt ihr die Tür auf.",
+"Als die Befragungen beendet waren, legte Yilmaz die Protokolle nebeneinander.",
+"„Wir haben zumindest einen groben Ablauf“, sagte er. „Aber keiner kann etwas zur eigentlichen Tat sagen.“",
+"Sommer blätterte durch die Aussagen. „Oder keiner will es.“",
+"Über Nacht war die Landstraße notdürftig geräumt worden. Sommer hatte den Leichnam bereits am Morgen zur Rechtsmedizin nach Trier bringen lassen und um einen vorläufigen Befund gebeten. Nun wollte sie sich den Mühlenteich ansehen."]},
+{e:"🧊",w:"Montag, 21. Dezember, 14:30 Uhr",t:"Der Teich unter dem Eis",s:[
+"Der Weihnachtsmarkt lag am Ufer des Mühlenteichs. Die kleine Eisbahn lag auf einem gesicherten Teil der Fläche, der Rest war abgesperrt. Am Wehr wartete Anton Hessel, der 1930 die Polizeiakte angelegt hatte.",
+"„Der Junge hatte eine Wunde am Hinterkopf“, sagte er. „Die passte zu der Kante hier. Trotzdem hat man Unfall geschrieben.“",
+"Der alte Müller habe damals eine Frau vom Wehr ins Dorf laufen sehen. Das Gesicht habe er im Schneetreiben nicht erkannt, nur die hellen Haare. Hell sei damals jede zweite junge Frau im Dorf gewesen, sagte Hessel, auch die junge Frau des Hoteliers. Und im Herbst habe Rüdigers Bagger eine Taschenuhr aus dem Schlamm gezogen, auf dem Deckel die Initialen T. B. Hessel hatte sie im November Hubertus gegeben.",
+"„Wo ist sie jetzt?“, fragte Sommer.",
+"„Bei ihm, dachte ich.“",
+"Sommer sah aufs Eis. Unter der glatten Fläche lag das Wasser, das seit 1930 jede Antwort verweigerte."]},
+{e:"🍲",w:"Montag, 21. Dezember, 19:30 Uhr",t:"Das Abendessen",s:[
+"Niemand hatte Hunger, aber niemand wollte der Erste sein, der den Tisch verließ. Jonas stellte die Suppe ab und trat zurück. Es war so still, dass man das Klirren der Löffel hörte. Die Standuhr schwieg.",
+"„Wenn mir noch einmal jemand erzählt, wir seien alle Zeugen, dann schreie ich“, sagte Katja. Ihre Mutter hob nicht einmal den Kopf. „Dann schrei. Wird dir davon leichter?“",
+"„Mama! Papa wollte uns erzählen, was damals mit dem jungen Mann passiert ist. Sein Safe ist leer, und du sitzt da, als wäre nichts geschehen!“",
+"Gisela legte den Löffel hin. „Dein Vater hat vierzig Jahre lang darauf gebaut, dass ich dafür sorge, dass niemand Fragen stellt. Ich habe das gut gemacht.“ Sie schwieg kurz. Dann, sehr leise: „Heute Mittag habe ich Briefe verbrannt. Briefe von Konrad.“",
+"Falk wurde grau im Gesicht. „Gisela, nicht hier.“",
+"„Doch, hier. 1930 waren wir vier Monate lang …“ Sie sah kurz zu Falk. „Und in der Weihnachtsnacht waren wir nach dem Fest in seiner Praxis. Deshalb weiß keiner von uns, was am Teich passiert ist.“",
+"Katja starrte von einem zum anderen. „Ihr?“",
+"Falk griff nach seinem Wasserglas und verschüttete es.",
+"Rüdiger sprang auf, der Stuhl kippte um. „Hört auf, so zu tun, als wäre ich der Einzige mit Dreck am Stecken!“ Er atmete schwer. „Ich habe Thomas im Hof geschlagen. Damals ging es um die Vereinskasse. Ich hatte selbst Geld herausgenommen und es ihm in die Schuhe geschoben. In den Teich geworfen habe ich ihn nicht. Aber ich habe ihn geschlagen. Und Hubertus hat ihn davongejagt, weil er mir geglaubt hat.“ Er wandte sich Jonas zu, der die Suppenschüssel noch in den Händen hielt. „Und ich sehe Sie bei jedem Besuch und tue so, als wüsste ich nicht, wem Sie ähnlich sehen.“",
+"Jonas stellte die Schüssel ab. „Sagen Sie es ruhig.“",
+"Niemand sagte etwas. Marlene faltete ihre Serviette, wieder und wieder, bis nur noch ein winziges Quadrat übrig war.",
+"Von der Anrichte aus hatte Sommer jedes Wort gehört. „Der Kamin bleibt, wie er ist“, sagte sie ruhig. „Frau Lindner“, wandte sie sich an Gisela, „wer mitten in einer Ermittlung Papiere vernichtet, macht sich nicht beliebt. Darüber sprechen wir noch.“ Yilmaz siebte noch am selben Abend die Asche durch und fand nur Papierreste, an einigen Rändern noch Handschrift. Er tütete alles ein. Erst danach durfte Frieda den Kamin ausräumen und neu aufschichten.",
+"Später, als alle gegangen waren, wischte Jonas in der Küche die Arbeitsplatte ab. Marlene kam mit zwei Tassen herein.",
+"„Sie haben nichts gegessen.“",
+"„Sie auch nicht.“",
+"Sie setzten sich. Jonas erzählte ihr, dass er als Säugling adoptiert worden war. „Meinen Vater kenne ich nur als Namen in einer Akte. Von meiner Mutter gibt es zwei Buchstaben. Ich habe nie nach ihr gesucht. Ich wollte nur eines wissen: ob sie je an mich gedacht hat.“",
+"Marlene ließ sich Zeit mit ihrer Antwort. „Ich glaube“, sagte sie, „jeden Tag.“",
+"„Woher wollen Sie das wissen?“",
+"„Weil man einen Menschen, den man weggeben musste, nicht vergisst. Man lernt nur, dabei das Gesicht nicht zu verziehen.“",
+"Jonas sah sie an, zum ersten Mal wirklich, und lächelte unsicher. „Sie reden, als wüssten Sie es.“",
+"„Ich bin alt“, sagte Marlene. „Man weiß viel.“"]},
+{e:"💊",w:"Dienstag, 22. Dezember, 06:10 Uhr",t:"Das Gelb in den Augen",s:[
+"Frieda weckte Sommer und Yilmaz um zehn nach sechs. Im Kamin des Kaminzimmers liege frische Asche, sagte sie, und es rieche nach Heu. Dabei hatte sie ihn am Vorabend sauber ausgeräumt. Was jetzt dalag, war neu.",
+"Yilmaz siebte sie auf ein Tuch. Zwischen feinen Aschenflocken lagen graugrüne, zusammengerollte Reste von etwas, das einmal Blätter gewesen war.",
+"„Das sind keine Briefe“, sagte er. „Das hat jemand heute Nacht dazugelegt, nachdem wir die Asche vom Montag eingesammelt hatten.“",
+"„Dann hat in diesem Haus jemand Angst vor unserer Suche“, sagte Sommer und ließ die Reste eintüten. Gisela, die im Morgenmantel dazugekommen war, behauptete, sie habe nur ihre eigenen Briefe verbrannt, sonst nichts. Falk sagte, er habe sein Zimmer in der Nacht nicht verlassen. Niemand wollte etwas gehört haben.",
+"Beim Frühstück saß Falk allein am Ende der Tafel und rührte in einem Kaffee, den er nicht trank. Gisela setzte sich ihm gegenüber. Sommer stand in der offenen Tür zur Anrichte, und niemand schickte sie weg.",
+"„Du hast die ganze Nacht nicht geschlafen“, sagte Gisela leise.",
+"„Gisela, bitte.“",
+"„Hubertus hat im November von dir eine höhere Dosis bekommen, und am Samstag hat er Gelb gesehen. Ich habe dein Gesicht gesehen, Konrad. Du weißt etwas.“",
+"Falk schwieg.",
+"„Ich habe vierzig Jahre geschwiegen“, sagte Gisela. „Für Hubertus, für die Silbertanne, für dich. Ich habe Briefe verbrannt, damit niemand liest, was wir einmal waren. Und jetzt liegt Hubertus in der Rechtsmedizin, und du sitzt hier und rührst in deinem Kaffee.“",
+"„Wenn ich es sage, bin ich erledigt.“",
+"„Wenn du es nicht sagst, bist du es auch. Nur später, und dann nicht mehr von selbst.“ Sie legte die Hand flach auf den Tisch. „Ich gehe nicht mit dir hinüber. Aber ich bleibe sitzen, bis du gegangen bist.“",
+"Falk sah zur Tür. Sommer rührte sich nicht. Er stand auf, langsam, wie ein alter Mann, und Gisela blieb tatsächlich sitzen.",
+"Im Kaminzimmer sagte er es ohne Umschweife. Er hatte Hubertus im November mehr Digitoxin verschrieben. Als der am Samstag von gelben Höfen um die Flammen sprach, habe er sofort an eine Überdosis gedacht. Deshalb habe er den Totenschein so schnell ausstellen wollen. Er hatte Angst vor seinem eigenen Fehler.",
+"Dann sprach er von 1930. Auch damals hatte er den Totenschein für Thomas unterschrieben, ohne den Kopf des Jungen anzusehen. Er war betrunken gewesen und hatte nur nach Hause gewollt.",
+"„Ich weiß nicht mehr, ob ich damals etwas übersehen habe“, sagte er.",
+"„Das ist ein schwerer Vorwurf, den Sie gegen sich selbst erheben“, sagte Sommer. „Ich muss beides der Ärztekammer melden, den Totenschein von damals und die Dosis von jetzt. Das wird Folgen für Ihre Approbation haben.“",
+"„Ich weiß.“ Falk stellte seine Arzttasche auf den Tisch, die Packung Digitoxin und sein Verordnungsbuch daneben. „Dann brauche ich die wohl nicht mehr.“",
+"„Ihr Fehler erklärt nicht, wer den Safe geöffnet und die Kerze angezündet hat“, sagte Sommer. „Aber er gehört trotzdem auf den Tisch.“",
+"Falk nickte. Draußen schlug die Kirchturmuhr sieben."]},
+{e:"🪟",w:"Dienstag, 22. Dezember, 11:00 Uhr",t:"Vier Kerzen um Viertel vor eins",s:[
+"Jonas wollte nicht warten. Sommer hatte ihm beim letzten Gespräch gesagt, dass sie sich möglicherweise noch einmal melden würde.",
+"Jonas gab zu, dass er in der Tatnacht im Hof geraucht hatte. Um Viertel vor eins hatte er zum Fenster des Arbeitszimmers hinaufgesehen. Der Vorhang war nicht ganz zugezogen.",
+"„Alle vier Kerzen brannten. Ich habe den Sessel gesehen und jemanden darin. Ich dachte, der Chef schläft.“",
+"„Haben Sie sonst jemanden gesehen?“, fragte Sommer.",
+"„Nein.“",
+"Dann erzählte er, was er ihr bisher verschwiegen hatte: Er war als Baby adoptiert worden. In seiner Akte stand als Vater Thomas Becker, bei der Mutter nur die Initialen M. K. Deshalb hatte er sich im August in der Silbertanne beworben. Er wollte wissen, wo sein Vater gearbeitet hatte und wie er gestorben war. Er erwähnte auch das Foto aus Frau Ostermanns Notenmappe, von dem er am Samstag nur ein Stück gesehen hatte. Er glaubte, darauf seinen Vater erkannt zu haben. Er kannte dessen Gesicht von anderen Bildern. Neben ihm war eine Frau mit hellen Locken zu sehen, die Jonas allerdings nicht erkennen konnte. Er hatte das Gefühl, Frau Ostermann wisse, wer seine Mutter war.",
+"„Hubertus hat mich im Oktober an meinen Händen erkannt“, sagte er. „Er hat gesagt, er habe Thomas gekannt, und mich gebeten, bis Heiligabend zu warten. Meine Mutter hat er nie erwähnt. Können Sie mit den Initialen etwas anfangen?“",
+"Sommer schüttelte den Kopf. „Noch nicht.“",
+"Sommer schrieb die beiden Buchstaben auf. Die vier Kerzen waren jetzt ein fester Zeitpunkt: Um Viertel vor eins war im Arbeitszimmer noch alles ruhig, und jemand hatte die vierte Kerze angezündet. Wer das gewesen war, wussten sie noch nicht."],
+ q:"Wer hatte Gelegenheit, Motiv und Mittel? Hat sich Ihr Verdacht seit Akte 6 verändert?"},
+{e:"🌿",w:"Dienstag, 22. Dezember, 16:00 Uhr",t:"Fingerhut",s:[
+"Aus der Rechtsmedizin kam der vorläufige Befund: Hubertus hatte Digitalisglykoside im Körper. Die Zusammensetzung passte eher zu pflanzlichem Material als zu seinen Tabletten. Die endgültige Analyse stand noch aus.",
+"Sommer ließ den Inhalt der Zinndose auf einem Tuch ausbreiten. Zwischen dem Teekraut lagen getrocknete, graugrüne Blätter. Frieda erkannte sie sofort. „Das ist kein Teekraut.“",
+"Katja starrte auf die Blätter. Falk setzte sich schwer. „Dann waren es wenigstens nicht meine Tabletten“, sagte er leise.",
+"Sommer sagte zunächst nichts. Die Blätter aus der Kaminasche gehörten zur selben Pflanze, das hatte das Labor noch am Telefon ergänzt. Jemand hatte in der Nacht Beweise verbrannt. Die Durchsuchung der Gästezimmer am Vormittag, auch der Koffer, hatte nichts Verdächtiges ergeben. Fingerhut wächst im Sommer an jedem Waldrand im Tal, jeder hätte ihn pflücken können. Ein Versehen war denkbar. Aber ein Versehen erklärte weder den leeren Safe noch die Kerze.",
+"Später fragte Yilmaz: „Und wer hat dann die Unterlagen genommen?“",
+"„Das“, sagte Sommer, „müssen wir noch herausfinden.“"]},
+{e:"🩺",w:"Dienstag, 22. Dezember, 20:00 Uhr",t:"Das Schweigen des Doktors",s:[
+"Sommer hatte Falk in die Bibliothek gebeten. Er saß ohne Tasche da, die Hände auf den Knien, und sah älter aus als am Samstag.",
+"„Sie haben mir heute Morgen die eine Hälfte erzählt“, sagte sie. „Ich brauche die andere. Es geht um 1930. Um eine Patientin.“",
+"Falk schüttelte den Kopf. „Ich bin an meine Schweigepflicht gebunden. Auch jetzt noch.“",
+"„Auch wenn das Kind erwachsen ist und seine Eltern sucht?“",
+"„Auch dann.“",
+"Die Tür ging auf. Gisela kam herein, ohne anzuklopfen, und schloss sie hinter sich. „Ich habe es im Flur gehört. Ich weiß, dass ich das nicht dürfte.“",
+"„Gisela, du hast hier nichts zu suchen.“",
+"„Doch, Konrad.“ Sie setzte sich neben ihn und sah ihn nicht an. „Du hast einer jungen Frau, die Angst hatte, dein Wort gegeben. Das war richtig. Aber du hast es vierzig Jahre lang gehalten, weil es bequem war. Wenn jemand dieses Kind gesucht hat und Hubertus deshalb tot ist, schützt dein Schweigen nicht mehr sie, sondern nur noch dich.“",
+"„In ein paar Wochen bin ich kein Arzt mehr“, sagte Falk. „Dann gilt es vielleicht auch nicht mehr.“",
+"„Gerade deshalb. Wer nichts mehr zu verlieren hat, kann endlich etwas sagen.“",
+"Falk sah lange auf seine Hände. Dann begann er zu sprechen, stockend. Im Winter 1930 sei eine junge, unverheiratete Frau zu ihm gekommen, schwanger und zu Tode erschrocken. Er habe ihr Verschwiegenheit versprochen, ihr eine Tante in Trier empfohlen und nie wieder ein Wort darüber mit ihr gewechselt. „Ich habe nie erfahren, was aus dem Kind wurde. Als Jonas im Hotel auftauchte, habe ich angefangen zu rechnen. Den Namen nenne ich nicht.“",
+"„Das müssen Sie nicht“, sagte Sommer. „Ich nenne Ihnen die Initialen: M. K.“",
+"Falk erschrak. Er bestätigte nichts, aber er bestritt auch nichts.",
+"„Seien Sie vorsichtig mit dieser Frau“, bat er. „Sie hat damals sehr viel verloren.“",
+"Aus der Halle klang das Harmonium. Marlene übte für Heiligabend, doch zwischen den Chorälen spielte sie immer wieder dieselbe kurze Melodie, ein Wiegenlied. Sommer hörte einen Moment zu.",
+"„Spielt sie das jedes Jahr?“",
+"Falk nickte. „Jedes Jahr. Immer nur hier im Haus, nie in der Kirche.“"]},
+{e:"🤫",w:"Dienstag, 22. Dezember, 22:30 Uhr",t:"Was Rüdiger nicht sagen wollte",s:[
+"Am Montag hatte Yilmaz unauffällig Rüdigers Weinglas mitgenommen. Jetzt lag das Ergebnis auf dem Tisch: Der Daumenabdruck am Riegel der Terrassentür stammte von Rüdiger. Frieda hatte den Riegel nach eigener Aussage noch am Samstagmittag geputzt.",
+"Rüdiger starrte darauf. Dann gestand er, dass er Hubertus gegen halb zwölf besucht hatte. Hubertus saß blass im Sessel und kam nicht mehr hoch. Er sagte, er erwarte noch jemanden, und bat Rüdiger, den Riegel der Terrassentür zurückzuschieben. Rüdiger tat es und bot an, den Doktor zu holen. „Noch nicht“, sagte Hubertus. „Erst, wenn mein Besuch da war.“ Rüdiger ging durch die Halle zurück.",
+"„Warum haben Sie das verschwiegen?“, fragte Sommer.",
+"„Weil ich der Letzte war, der ihn lebend gesehen hat. Und weil ich Thomas geschlagen habe. Ich wollte nicht, dass man mich verdächtigt.“",
+"„Sie haben einem Jungen Gewalt angetan und ihn zum Dieb gemacht“, sagte Sommer. „Das wiegt schwer. Aber es beweist nicht, dass Sie Hubertus getötet haben.“",
+"Rüdiger sah sie lange an. Zum ersten Mal widersprach er nicht."]},
+{e:"📠",w:"Mittwoch, 23. Dezember, 08:30 Uhr",t:"Zwei Buchstaben",s:[
+"Die erste Antwort der Adoptionsvermittlung in Trier kam am Morgen per Fernschreiben. Sie bestätigte die Initialen M. K., den Vater Thomas B. und eine Geburt am 12. Juni 1931. Das Kind war von einer Begleitperson namens Kessel übergeben worden. Das Freigabeformular selbst lag im Archiv und musste erst formell angefordert werden.",
+"Yilmaz hatte im Haus nur eine Kessel gefunden: Frieda. Im Melderegister von 1931 standen außerdem zwei Frauen, auf die die Initialen passten: Marlene Kuhn und Margarete Kessel, Friedas Nichte. Margarete war damals erst elf Jahre alt gewesen und schied aus.",
+"Sommer sprach mit Frieda. „1931 wurde in Trier ein Kind von einer Begleitperson namens Kessel übergeben. Ich kenne hier nur eine Frau mit diesem Namen. Waren Sie das?“",
+"Frieda strich über eine Weihnachtskugel. „Ja, ich habe das Kind getragen. Seine Mutter konnte nicht selbst fahren, ohne dass Fragen gestellt worden wären. Ich habe versprochen, es niemandem zu sagen.“",
+"„Wer war die Mutter?“",
+"Frieda schüttelte den Kopf. „Ich habe ein Versprechen gegeben. Aber ich belüge Sie auch nicht: Fragen Sie bei der Vermittlungsstelle nach dem Freigabeformular. Dort steht, wer unterschrieben hat.“",
+"Sommer ließ sie in Ruhe. Frieda hatte ihr Versprechen gehalten und ihr gleichzeitig den Weg gezeigt."]},
+{e:"📏",w:"Mittwoch, 23. Dezember, 14:00 Uhr",t:"Sechs Zentimeter Wachs",s:[
+"Sommer hatte eine Kerze geholt und sie im Arbeitszimmer neben die Terrassentür gestellt, wo es zog wie in der Nacht. Eine Stunde lang saß sie davor und sah zu.",
+"„Achteinhalb Millimeter pro Stunde“, sagte sie zu Yilmaz. „Frieda hat die vierte Kerze um halb acht ausgeblasen, da waren sechs Zentimeter weg. Das sind gut sieben Stunden. Angezündet wurde sie also kurz nach Mitternacht, nicht früher. Jonas hat sie um Viertel vor eins brennen sehen, das passt.“",
+"„Jemand hat gewartet, bis der Sonntag anfing“, sagte Yilmaz. „Hubertus hat bei der Kaffeetafel jemandem sein Einverständnis ab null Uhr gegeben, und Marlene hat dazu gelächelt. Vielleicht war es mehr als ein Scherz.“",
+"Rüdiger hatte auf Hubertus’ Bitte den Riegel geöffnet, weil der selbst nicht mehr aufstehen konnte. Er hatte also jemanden erwartet, der später kam, und der durfte die Terrassentür nehmen."]},
+{e:"🧪",w:"Mittwoch, 23. Dezember, 18:30 Uhr",t:"Die Schichten",s:[
+"Die Untersuchung der Zinndose ergab drei klar getrennte Schichten. Der Fingerhutanteil war oben am höchsten, darunter deutlich geringer und am Boden am niedrigsten.",
+"Frieda erklärte, dass sie jedes neue Säckchen am Tag der Lieferung obenauf gegeben und die Dose nie geleert hatte. Yilmaz legte die drei Liefertermine auf den Tisch. Die Säckchen vom 5. und 12. Dezember waren mit der Post gekommen, über Katjas Rezeption. Das dritte hatte Marlene am 19. selbst in den Flur getragen. Die Reste in den Säckchen passten zu den Schichten, im dritten war am meisten Fingerhut.",
+"„Die ersten beiden sind durch viele Hände gegangen“, sagte Yilmaz. „Post, Rezeption, Küche.“",
+"„Aber gefüllt wurden sie von einer Hand“, sagte Sommer. „Wer sie unterwegs präpariert hätte, müsste zweimal zum richtigen Zeitpunkt zugegriffen haben, und das dritte Säckchen ist nie mit der Post gegangen. Das ist keine zufällige Verwechslung. Die Mischung wurde über drei Wochen gezielt verstärkt.“",
+"Frieda setzte sich. „Sie hat gesagt, es sei ihr Wintertee.“",
+"Sommer schloss die Dose. „Die Befunde sprechen für eine geplante Vergiftung.“"]},
+{e:"🗂️",w:"Donnerstag, 24. Dezember, 09:15 Uhr",t:"Was Hessel verschwiegen hatte",s:[
+"Anton Hessel hatte die alte Ermittlungsakte unter den Arm geklemmt. Als er Sommer und Yilmaz im Kaminzimmer gegenüberstand, wirkte er müder als am Montag am Mühlenteich.",
+"„Ich muss etwas richtigstellen“, sagte er. „Der Müller hat die Frau am Wehr damals nicht erkannt, das habe ich Ihnen gesagt. Aber Jahre später, kurz vor seinem Tod, hat er sie im Dorf an Gang und Haltung wiedererkannt und mir den Namen genannt. Ich habe ihn nie aufgeschrieben.“",
+"Sommer legte den Stift beiseite. „Wie lautete der Name?“",
+"„Marlene Kuhn. Sie war damals mit Walter Ostermann verlobt. Ein Name ohne Beweis, aus dem Mund eines Sterbenden, hätte ein Leben zerstört. Ich redete mir ein, ich würde warten, bis ich mehr hätte. Und dann wurde aus dem Warten Schweigen.“",
+"„Sie hätten es dokumentieren müssen“, sagte Sommer.",
+"„Ja. Das weiß ich heute. Hubertus hat mich im November gefragt, ob ich damals einen Namen gehört hätte. Da konnte ich nicht länger ausweichen.“ Hessel sah zu Boden. „Am Montag habe ich es Ihnen nicht gesagt, weil ich es nicht beweisen kann. Aber seit Hubertus tot ist, schlafe ich nicht mehr.“",
+"Yilmaz legte ein Blatt auf den Tisch. Am Morgen war die Abschrift des Freigabeformulars aus dem Archiv der Vermittlungsstelle eingetroffen, durch einen Boten aus Trier. Als Mutter stand dort Marlene Kuhn, darunter ihre Unterschrift. Als Begleitperson war Frieda Kessel eingetragen.",
+"Frieda, die auf Sommers Bitte hinzugekommen war, starrte auf das Papier. „Sie hat mir das Kind in die Arme gelegt. Sie konnte es nicht selbst fortbringen. Hubertus hat mich im Oktober gefragt, wer M. K. ist. Ich habe ihn nicht belogen. Ich habe gesagt, er solle bei der Vermittlungsstelle nachfragen. Ich habe nur gehofft, dass Marlene es selbst sagt.“",
+"Yilmaz schob die Papiere zusammen. „Damit ist die Verbindung klar. Thomas Becker war Jonas’ Vater, Marlene Kuhn seine Mutter. Hessel wusste, wer am Wehr gewesen war, und hat geschwiegen. Hubertus hat es erfahren und wollte Jonas an Heiligabend die Wahrheit sagen.“",
+"Am Ende des Flurs stand Marlene mit ihrer Notenmappe. Sie hatte die letzten Worte gehört."],
+ q:"Wer hatte Zugang zur Zinndose, und wer wusste, wann die Terrassentür offen sein würde? Hat sich Ihr Verdacht seit Akte 13 verändert?"},
+{e:"⏱️",w:"Donnerstag, 24. Dezember, 12:00 Uhr",t:"Neun Minuten vor Mitternacht",s:[
+"Sommer bat Marlene in die Bibliothek. Auf dem Tisch lagen Hessels Ergänzung zur alten Akte, die Abschrift des Freigabeformulars und die Taschenuhr, die Frieda beim Ausbürsten von Hubertus’ Samtweste gefunden hatte. Das Glas war gesprungen. Die Zeiger standen auf 23:51.",
+"„Diese Uhr gehörte Thomas Becker“, sagte Sommer. „Sie wurde im Herbst aus dem Schlamm am Wehr geborgen. Das Wasser ist ins Werk gelaufen, und sie blieb stehen: neun Minuten vor Mitternacht, in der Weihnachtsnacht 1930. Kurz darauf sah der Müller eine Frau mit hellem Haar vom Wehr ins Dorf laufen. Wo waren Sie um diese Zeit?“",
+"Marlene sah die Uhr lange an, ohne sie zu berühren. „Thomas hatte sie von seinem Großvater. Er sah dauernd darauf, als hätte er Angst, etwas zu verpassen.“ Dann hob sie den Kopf. „Ich war zu Hause. Walter hat mich um halb zwölf heimgebracht.“",
+"„Walter Ostermann ist seit elf Jahren tot. Das kann niemand mehr bestätigen.“",
+"„Dafür kann ich nichts.“",
+"Sommer schob das Formular über den Tisch. Marlene las ihren eigenen Namen, als gehöre er einer Fremden. „Ja“, sagte sie schließlich. „Ich habe im Juni 1931 ein Kind bekommen und es weggegeben. Ich war verlobt, und der Vater war tot. Bis zum Sommer war ich bei meiner Tante in Trier, und Walter glaubte, ich pflege sie. Das ist traurig, Frau Kommissarin. Doch ein Verbrechen ist es nicht.“",
+"„Und der Teich?“",
+"„Damit habe ich nichts zu tun. Der Müller hat eine Frau mit hellen Haaren gesehen. Die halbe Gemeinde hatte damals helle Haare.“",
+"„Und der Tee?“, fragte Sommer. „Er wurde über drei Wochen mit Fingerhut versetzt, jedes Mal mehr. Die Säckchen haben Sie gebracht.“",
+"„Ich habe im Sommer Beinwell gesammelt. Ich bin eine alte Frau, meine Augen sind nicht mehr gut. Ich muss die Blätter verwechselt haben.“",
+"Yilmaz sah von seinen Notizen auf. „Ihre Noten lesen Sie ohne Brille. Und Ihr Mann hat bis zu seinem Tod Digitoxin genommen, das hat die Apotheke in Eschbach bestätigt. Sie wussten, wie eine Vergiftung aussieht.“",
+"Marlene antwortete nicht. Sommer streckte die Hand aus. „Ihre Mappe, bitte. Mit Ihrem Einverständnis geht es schnell. Sonst beantrage ich einen Beschluss, und der Richter ist auch über die Feiertage zu erreichen.“",
+"Für einen Moment schien es, als würde Marlene sich weigern. Dann legte sie die Mappe auf den Tisch, ganz behutsam, wie etwas, das zerbrechen könnte, und ging hinaus, ohne sich umzusehen.",
+"„Sie lügt“, sagte Yilmaz, als die Tür zu war.",
+"„Sie lügt seit vierzig Jahren, und sie lügt gut“, sagte Sommer. „Heute Abend sitzen alle am selben Tisch. Da wird es schwerer.“"]},
+{e:"🌙",w:"Donnerstag, 24. Dezember, 15:30 Uhr",t:"Was in jener Nacht geschah",s:[
+"Sommer und Yilmaz legten die Nacht zum Sonntag Stunde für Stunde auf den Tisch und prüften, welche Aussage und welcher Befund zu welchem Abschnitt passte.",
+"Gegen halb zwölf hatte Rüdiger auf Hubertus’ Bitte den Riegel der Terrassentür zurückgeschoben. Hubertus erwartete jemanden, dem er eine letzte Chance geben wollte: die Unterlagen aus dem Safe selbst zu holen und Jonas die Wahrheit zu bringen. Rüdiger hatte das verschwiegen, weil er fürchtete, selbst in den Mittelpunkt der Ermittlungen zu geraten.",
+"Um Mitternacht schlug die Kaminuhr zwölfmal. „Marlene hat am Montag ausgesagt, sie habe um Mitternacht die Standuhr schlagen gehört“, sagte Sommer. „Ich habe es aufgeschrieben, ohne mir etwas dabei zu denken. Aber die Standuhr schwieg seit zehn. Wer in dieser Nacht zwölf Schläge hörte, hörte die Kaminuhr. Und die hört man nur im Arbeitszimmer und in der Halle, nicht in einem Gartenzimmer. Marlene muss näher am Arbeitszimmer gewesen sein, als sie angegeben hat.“",
+"Gleich danach war die vierte Kerze angezündet worden, das hatte der Wachsversuch ergeben. „Hubertus hat Marlene am Samstag vor allen die Erlaubnis gegeben, die Kerze ab Mitternacht anzuzünden“, sagte Sommer. „Es klang wie ein Scherz. Und nach dem Essen ist er mit ihr allein geblieben, angeblich wegen der Musik. Jemand hat gewartet, bis der Sonntag anfing.“",
+"Um halb eins hörte Frieda durch den Fußboden einen einzelnen Schlag: die Kaminuhr zur halben Stunde. Um Viertel vor eins sah Jonas aus dem Hof eine Gestalt im Sessel und vier brennende Kerzen. Der Safe war da schon leer.",
+"Yilmaz legte einen Zettel dazu. „Walter Ostermann hat jahrelang Digitoxin genommen. Marlene kennt die Zeichen einer Überdosis: Gelbsehen, Übelkeit, einen unruhigen Puls, Verwirrung. Sie hat sie bei ihrem Mann gesehen.“",
+"„Dann wusste sie, was sie vor sich hatte, als sie hereinkam“, sagte Sommer. „Sie hätte nur die Tür zur Halle öffnen müssen. Dr. Falk schlief ein Stockwerk höher.“ Stattdessen hatte jemand den Safe geöffnet, die Unterlagen genommen und war durch die Terrassentür gegangen.",
+"Yilmaz hatte die Notenmappe durchgesehen. Er sagte nur: „Heute Abend.“ Sommer nickte."]},
+{e:"⚖️",w:"Donnerstag, 24. Dezember, 19:00 Uhr",t:"Die letzte Frage",s:[
+"Jonas war in der Küche geblieben. Katja hatte ihn gebeten, dort zu warten, während Sommer die übrigen Gäste zusammenrief. Als alle im Kaminzimmer saßen, legte die Kommissarin die Beweise auf den Tisch: die Teesäckchen, die Laborbefunde, die Abschrift des Freigabeformulars, Thomas’ Taschenuhr und die Notenmappe.",
+"Frieda sagte nichts. Sie hatte die Blätter in der Zinndose schon am Dienstag erkannt, und seit Mittwoch wusste sie, wer die Dose vergiftet hatte. Sie sah nur auf ihre Hände.",
+"„Sie haben ausgesagt, Sie hätten um Mitternacht die Standuhr gehört“, sagte Sommer zu Marlene. „Die Standuhr war seit zehn Uhr abgestellt. Was Sie gehört haben, war die Kaminuhr im Arbeitszimmer. Sie waren dort.“",
+"Marlene sah auf den Tisch.",
+"Yilmaz öffnete die Mappe und nahm heraus: das vergilbte Foto, Hessels erste Abschrift der Akte von 1930, Hubertus’ handschriftliche Aufzeichnungen aus dem Safe, einen Rezeptzettel für Stollen in Thomas’ Handschrift und einen kleinen, zerknitterten Zettel. Darauf stand in zittriger Bleistiftschrift: 12. Juni 1931. Er hat mich angesehen, und ich habe gelacht.",
+"„Das habe ich im Krankenhaus geschrieben“, sagte Marlene tonlos. „Eine Stunde, bevor Frieda ihn mitgenommen hat. Es ist das Einzige, was ich von ihm habe.“",
+"„Der Safe wurde ohne Gewalt geöffnet“, sagte Sommer. „Woher kannten Sie die Zahlen?“",
+"„Hubertus hat sie mir am Samstag genannt, als wir nach dem Essen allein waren. Es ist der Tag, an dem Jonas geboren wurde. Hol dir die Wahrheit selbst, hat er gesagt, bevor ich sie dir vorlese.“ Sie sah auf. „Und die Papiere wollte ich verbrennen. Den Fingerhut aus meinem Koffer habe ich in der Nacht zum Dienstag im Kamin verbrannt. Das war leicht. Aber in den Papieren lag Thomas’ Handschrift, das Stollenrezept, das er einmal für Hubertus aufgeschrieben hat. Ich konnte nicht.“",
+"Dann setzte sie sich, zum ersten Mal an diesem Tag, und begann zu erzählen, ohne dass jemand fragte.",
+"Vom Wehr: Thomas hatte nach der Schlägerei im Hof geblutet und gesagt, er gehe jetzt zu Walter und sage ihm alles. „Ich habe ihn angefleht. Er sagte, er schäme sich für mich. Das stimmte. Ich habe ihn gestoßen, nicht fest. Er fiel gegen die Kante und rutschte ins Wasser. Er atmete noch, ich habe ihn husten hören. Und ich dachte: Wenn ich jetzt gehe, ist es ein Unfall. Ich bin gerannt, ohne mich umzudrehen.“ Sie sah auf die Taschenuhr. „Neun Minuten vor zwölf. Ich habe es nie gewusst. Jetzt weiß ich es.“",
+"Von Hubertus: „Im September, nach dem Erntedankgottesdienst, habe ich Kräuter in die Küche gebracht und dort Thomas’ Gesicht gesehen. Ich habe nachgerechnet, und ich wusste es. Seitdem habe ich seinen Stollen gelobt und mit ihm im selben Raum gesessen, zum ersten Mal seit seiner Geburt. Im Oktober sagte Hubertus, er wisse, wer Jonas’ Mutter ist. Im November wusste er auch vom Wehr. Ich habe nicht an Thomas gedacht. Ich habe daran gedacht, dass Jonas mich bald nicht mehr ansieht wie die freundliche alte Frau, die seinen Stollen lobt.“",
+"Leiser: „Den Fingerhut hatte ich im Sommer in meinem Garten gepflückt und getrocknet, für nichts Bestimmtes. Im Oktober wusste ich, wofür. Ich redete mir ein, Hubertus solle nur krank werden und Heiligabend verschieben. Bei jedem Säckchen sagte ich mir, es sei das letzte. Frieda hatte mir am Telefon erzählt, dass Konrad ihm das Herzmittel erhöht hatte. Ich wusste, dass bei einem alten Mann mit schwachem Herzen niemand lange fragt.“",
+"„Und in der Nacht?“, fragte Sommer.",
+"Marlene schloss die Augen. „Ich habe die Kerze angezündet, wie wir es verabredet hatten. Sie sollte heißen: Ich sage es Jonas selbst, und du schweigst bis Heiligabend. Erst dann habe ich ihn richtig angesehen. Das Gesicht grau, die Hände im Schoß. ‚Du hast Gelb gesehen‘, habe ich gesagt. ‚Die Kerzen.‘ Er sah mich lange an und verstand. ‚Marlene‘, sagte er. ‚Hol Konrad.‘ Ich hätte nur die Tür öffnen müssen. Stattdessen habe ich den Safe aufgemacht, alles genommen und bin gegangen.“",
+"Katja sprang auf. „Du hast ihn sterben lassen, obwohl er dich um Hilfe gebeten hat? Er hat dir vertraut. Er hat dich die Kerze anzünden lassen.“ Ihre Stimme zitterte. „Und du hast sie angezündet und bist gegangen.“",
+"Marlene nickte. Katja holte aus, ließ die Hand aber sinken. „Ich hasse dich“, sagte sie. „Und ich verstehe dich, und das ist das Schlimmste daran.“",
+"Rüdiger senkte den Kopf. „Ich werde die Ehrenbürgerschaft ablehnen. Ich hätte es Jonas früher sagen sollen, was ich im Hof getan habe.“",
+"Falk sagte leise, dass er die Zeichen hätte erkennen müssen. Gisela saß neben ihm und sah geradeaus.",
+"Frieda stand auf und ging an Marlene vorbei, ohne sie anzusehen. Dann blieb sie stehen. „Ich habe dich nicht verraten“, sagte sie heiser. „Ich habe dich nur nicht mehr beschützt.“",
+"„Darf ich es Jonas selbst sagen?“, fragte Marlene.",
+"„Zuerst Ihre Aussage“, sagte Sommer. „Er liest sie, und er liest den Brief von Hubertus. Danach haben Sie zehn Minuten, und Herr Yilmaz steht vor der Tür.“",
+"Marlene nickte. Zum ersten Mal an diesem Tag sah sie aus, als atme sie."]},
+{e:"🎄",w:"Donnerstag, 24. Dezember, 21:15 Uhr",t:"Heiligabend",finale:true,s:[
+"Jonas stand allein im Arbeitszimmer. Yilmaz hatte ihm Marlenes Aussage zu lesen gegeben, und Frieda hatte ihm nach der Suppe den versiegelten Umschlag gebracht, den Hubertus ihr am Samstagabend für diesen Tag anvertraut hatte. Der Brief bestätigte, was Jonas über Thomas Becker wusste, und nannte den Namen hinter den Initialen M. K.: Marlene Kuhn, verheiratete Ostermann. Hubertus beschrieb, was er 1930 getan hatte: Er hatte Thomas nach Rüdigers Anschuldigung hinausgeworfen, obwohl er wusste, dass der Streit nicht geklärt war. Als Thomas nicht zurückkehrte, hatte er die Suche nicht ernst genug genommen. Später hatte er den Unfallbericht akzeptiert, weil die Wahrheit auch ihn belastet hätte. Über Marlene schrieb er, dass sie Thomas nicht gerettet und das Kind zur Adoption freigegeben hatte. Er entschuldigte ihr Handeln nicht. Er wollte Jonas nur nicht länger im Unwissen lassen. Die Silbertanne solle ihm und Katja gehören, nicht als Ersatz für Familie, sondern damit er selbst wählen könne.",
+"Jonas las den Satz über die Frau zweimal. Er dachte an das Foto im Notenfach und an das Gespräch in der Küche am Montagabend. Er sagte nichts, als Marlene an der Tür erschien, und sie blieb auf Abstand.",
+"„Ich habe dich einmal aus der Ferne gesehen“, sagte sie. „Du warst vier. Deine Eltern haben dich an der Hand über den Marktplatz geführt, und du hast gelacht. Ich bin nicht näher gekommen. Ich dachte, das wäre das Beste für dich.“",
+"„Du hast entschieden, ohne mich zu fragen.“",
+"„Ja. Und später habe ich wieder geschwiegen. Und dann habe ich verhindert, dass es jemand anderes sagt.“",
+"Jonas’ Stimme blieb ruhig, was schlimmer war als Schreien. „Du hast mir am Montag in der Küche gesagt, du glaubst, sie denkt jeden Tag an mich. Hast du da gewusst, dass du von dir sprichst?“",
+"„Ja.“",
+"„Und da hattest du schon jemanden vergiftet und sterben lassen, damit ich es nicht erfahre.“",
+"„Ja.“",
+"Er lehnte sich gegen den Schreibtisch. „Was soll ich damit anfangen?“",
+"„Nichts“, sagte Marlene. „Du musst nichts damit anfangen.“",
+"Er hob den Zettel mit dem 12. Juni 1931 auf, den Yilmaz auf den Schreibtisch gelegt hatte, und las ihn. Seine Hand zitterte erst, als er ihn zurücklegte. „Ich weiß nicht, ob ich dir jemals verzeihen kann. Ich weiß nur, dass ich wissen will, wer mein Vater war. Und dass du es mir erzählst, ohne mich zu schonen.“",
+"Marlene nickte. „Alles. Auch das, was mich schlecht aussehen lässt.“",
+"„Gut“, sagte er. Das war alles. Marlene ging mit Yilmaz hinaus und drehte sich im Flur nicht um.",
+"Später saßen die anderen im Kaminzimmer. Niemand tat so, als wäre alles wieder gut. Rüdiger hatte Jonas einen Platz freigehalten, doch Jonas setzte sich zu Katja. Falk blieb am Fenster stehen, ohne seine Tasche. Gisela legte Frieda eine Hand auf den Arm. Katja schnitt den Stollen an, und Frieda stellte eine zusätzliche Tasse auf den Tisch, ohne sie jemandem zuzuordnen.",
+"Draußen läuteten die Glocken. Frieda legte den Messinghebel der Standuhr zurück, und in der Halle schlug die Uhr zwölf. Diesmal hörten alle hin.",
+"Die Folgen kamen leise. Die Ärztekammer leitete gegen Dr. Falk ein Verfahren ein, an dessen Ende er seine Approbation verlor. Rüdiger lehnte die Ehrenbürgerschaft ab und zahlte dem Verein die Summe von damals zurück. Und Anton Hessel stellte sich selbst der Polizei."]}
+];
+
+/* Wer spricht? Türchen -> "Absatz:Kürzel" (mehrere Sprecher mit +). Kürzel siehe SPRECHER_INFO */
+const SPRECHER = {
+ 1:"2:R 3:K 4:R 5:K 6:Fr 7:F 8:K 9:R",
+ 2:"1:Fr 2:M 3:M 4:Fr 7:J 8:M 9:J 10:M 11:J 13:H 14:M 15:H 16:H 19:M",
+ 3:"1:H 4:H 5:K 8:H",
+ 4:"2:H 3:Fr 4:H 5:Fr 6:H 7:H",
+ 5:"1:Fr 3:F 4:K 6:K 7:K",
+ 6:"1:Y 2:S 3:R 4:S",
+ 7:"1:Y 2:S 3:Y 4:S 5:Fr 6:S 7:Fr 8:S 9:Fr 11:S 12:Fr",
+ 8:"2:K 4:S 8:G 9:S 10:G 11:S 12:G 13:S 14:G 15:S 16:G",
+ 9:"3:M 6:Y 7:S",
+ 10:"1:He 3:S 4:He",
+ 11:"1:K+G 2:K 3:G 4:F 5:G 6:K 8:R 9:J 11:S 13:M 14:J 15:J 16:M 17:J 18:M 19:J 20:M",
+ 12:"2:Y 3:S 5:G 6:F 7:G 9:G 10:F 11:G 15:F 16:S 17:F 18:S",
+ 13:"2:J 3:S 4:J 6:J 7:S",
+ 14:"1:Fr 2:F 4:Y 5:S",
+ 15:"1:S 2:F 3:S 4:F 5:G 6:F 7:G 8:F 9:G 10:F 11:S 13:F 15:S 16:F",
+ 16:"1:H 2:S 3:R 4:S",
+ 17:"2:S 3:Fr 4:S 5:Fr",
+ 18:"1:S 2:Y",
+ 19:"2:Y 3:S 4:Fr 5:S",
+ 20:"1:He 2:S 3:He 4:S 5:He 7:Fr 8:Y",
+ 21:"1:S 2:M 3:S 4:M 5:M 6:S 7:M 8:S 9:M 10:Y 11:S 13:Y 14:S",
+ 22:"2:S 3:S 5:Y 6:S 7:Y",
+ 23:"2:S 5:M 6:S 7:M 9:M 10:M 11:M 12:S 13:M 14:K 15:K 16:R 18:Fr 19:M 20:S",
+ 24:"2:M 3:J 4:M 5:J 6:M 7:J 8:M 9:J 10:M 11:J 12:M 13:J"
+};
+/* Kürzel -> [Name, Index in PERSONEN (Porträt), Farbe] */
+const SPRECHER_INFO = {
+ H:["Hubertus",0,"#2e6b45"], G:["Gisela",1,"#3f4560"], K:["Katja",2,"#8a5a1c"], F:["Dr. Falk",3,"#4f7a2e"],
+ R:["Rüdiger",4,"#9a3f22"], M:["Marlene",5,"#5f6f1e"], Fr:["Frieda",6,"#6e5440"], J:["Jonas",7,"#285a80"],
+ S:["Kommissarin Sommer",8,"#1f6f68"], Y:["Yilmaz",9,"#6a3f7a"], He:["Hessel",10,"#5c5c5c"]
+};
+
+/* ================= Logik ================= */
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Speicher ---------- */
+const TEST_SUFFIX=new URLSearchParams(location.search).has("test")?"-test":"";   /* Testmodus speichert getrennt */
+const OPEN_KEY="standuhr-geoeffnet"+TEST_SUFFIX, VOTE_KEY="standuhr-tipps"+TEST_SUFFIX, FS_KEY="standuhr-schrift";
+const ls={
+  get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+
+/* ---------- Datum & Modus ---------- */
+const params=new URLSearchParams(location.search), urlTest=params.has("test");
+const preview=ALLE_TUEREN_OFFEN&&!urlTest;   /* ?test=6 zeigt den echten Kalender so, als wäre heute der 6. Dezember */
+const TODAY=(()=>{
+  if(urlTest){const d=parseInt(params.get("test"),10);return{month:11,day:isNaN(d)?24:d}}
+  const n=new Date();return{month:n.getMonth(),day:n.getDate()};
+})();
+const isDec=TODAY.month===11;
+const maxDay=(ALLE_TUEREN_OFFEN&&!urlTest)?24:isDec?Math.min(TODAY.day,24):TODAY.month===0?24:0;
+const opened=new Set(preview?[]:ls.get(OPEN_KEY,[]));
+let tips=ls.get(VOTE_KEY,{});
+
+/* ---------- Adventskerzen (1. Advent: 29.11.) ---------- */
+document.querySelectorAll(".candle").forEach((c,i)=>{
+  const need=[0,6,13,20][i];
+  if(maxDay>=need&&(i===0||isDec||ALLE_TUEREN_OFFEN))c.classList.add("lit");
+});
+
+/* ---------- Ermittlungstafel ---------- */
+const cal=$("calendar");
+DOORS.forEach((d,i)=>{
+  const n=i+1, vote=VOTES[n], slot=el("div",vote?"slot vote-door":"slot");
+  slot.style.setProperty("--r",(((n*37)%7)-3)*.5+"deg");           /* leicht schief angepinnt */
+  if(n>maxDay)slot.classList.add("locked");
+  if(!preview&&isDec&&n===maxDay&&!opened.has(n))slot.classList.add("today");
+  if(opened.has(n)&&n<=maxDay)slot.classList.add("open");
+  slot.innerHTML=
+    `<div class="inside" aria-hidden="true"><span class="ie">${d.e}</span><span class="in">Akte ${n}</span>${vote?"<small>Tipp abgeben</small>":""}</div>`+
+    `<button class="door" aria-label="Türchen ${n}${vote?`, ${vote} mit Abstimmung`:""}${n>maxDay?", noch verschlossen":""}">`+
+      `<span class="face"><span class="lbl">${vote||"Türchen"}</span><span class="num">${n}</span>${vote?`<span class="vtip">Ihr Tipp</span>`:""}</span>`+
+    `</button>`;
+  slot.querySelector(".door").addEventListener("click",()=>openDoor(n,slot));
+  slot.querySelector(".inside").addEventListener("click",()=>showCard(n));
+  cal.appendChild(slot);
+});
+
+function swing(s){s.classList.add("swing");clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove("swing"),1000)}
+function openDoor(n,slot){
+  if(n>maxDay){
+    const diff=n-(isDec?TODAY.day:0);
+    slot.classList.remove("shake");void slot.offsetWidth;slot.classList.add("shake");
+    toast(isDec?`Diese Akte ist noch verschlossen – noch ${diff} ${diff===1?"Tag":"Tage"} Geduld.`:"Die Ermittlungen beginnen am 1. Dezember.");
+    return;
+  }
+  if(slot.classList.contains("open")){showCard(n);return}
+  swing(slot);slot.classList.add("open");slot.classList.remove("today");
+  opened.add(n);if(!preview)ls.set(OPEN_KEY,[...opened]);
+  setTimeout(()=>showCard(n),reduceMotion?0:750);
+}
+
+/* ---------- Akte (Dialog) ---------- */
+const dlg=$("dlg");let lastFocus=null;
+function openDialog({kicker,emoji,title,when,content,img}){
+  $("m-fig").hidden=!img;if(img){$("m-img").src=img.src;$("m-img").alt=img.alt}else{$("m-img").removeAttribute("src")}
+  $("m-kicker").textContent=kicker;$("m-emoji").textContent=emoji;$("m-title").textContent=title;
+  $("m-when").textContent=when;$("m-when").hidden=!when;
+  $("m-body").replaceChildren(...content);
+  if(!dlg.open){lastFocus=document.activeElement;dlg.showModal()}
+  dlg.scrollTop=0;$("m-x").focus();
+}
+const closeDialog=()=>dlg.open&&dlg.close();
+dlg.addEventListener("close",()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus()});
+dlg.addEventListener("click",e=>{                                       /* Klick neben die Akte schließt */
+  if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();
+});
+$("m-close").onclick=closeDialog;$("m-x").onclick=closeDialog;
+
+function voteBox(n){
+  const box=el("div","vote"),opts=el("div","opts"),res=el("div","vres"),btns=[];
+  box.append(el("h3",null,`Ihr Verdacht zum ${VOTES[n]}`),
+    el("p",null,"Wer ist Ihrer Meinung nach der Mörder? Sie dürfen Ihren Tipp jederzeit ändern. Am Heiligabend sehen Sie, ob Sie richtig lagen."));
+  const paint=()=>{btns.forEach(b=>{const on=tips[n]===b.dataset.n;b.classList.toggle("chosen",on);b.setAttribute("aria-pressed",on)});res.textContent=tips[n]?`Ihr Tipp: ${tips[n]}`:""};
+  VERDAECHTIGE.forEach(([name,role])=>{
+    const b=el("button","opt",name);b.type="button";b.dataset.n=name;b.appendChild(el("small",null,role));
+    b.onclick=()=>{tips[n]=name;ls.set(VOTE_KEY,tips);paint()};
+    btns.push(b);opts.appendChild(b);
+  });
+  box.append(opts,res);paint();return box;
+}
+function tipsBox(){
+  const box=el("div","tips"),ul=el("ul");
+  box.append(el("h3",null,"Ihre Tipps im Rückblick"));
+  Object.keys(VOTES).forEach(k=>{
+    const t=tips[k],li=el("li");li.append(`${VOTES[k]}: `);
+    if(!t)li.append("kein Tipp abgegeben");
+    else li.append(t+" ",el("span",t===MOERDER?"ok":"no",t===MOERDER?"✓ richtig":"✗ nicht richtig"));
+    ul.appendChild(li);
+  });
+  const p=el("p",null,`Die Täterin war ${MOERDER}.`);p.style.cssText="margin:10px 0 0;font-weight:600";
+  box.append(ul,p);return box;
+}
+function sprecherFuer(n){
+  const m={};(SPRECHER[n]||"").split(" ").filter(Boolean).forEach(x=>{const[i,k]=x.split(":");m[i]=k.split("+")});return m;
+}
+function sprecherZeile(text,keys){
+  const info=keys.map(k=>SPRECHER_INFO[k]).filter(Boolean);
+  const box=el("div","line"),avs=el("div","avs"),txt=el("div","txt"),who=el("span","who");
+  box.style.setProperty("--c",info[0][2]);box.style.setProperty("--c2",(info[1]||info[0])[2]);
+  info.forEach(([name,idx])=>{const a=el("img","av");a.src=`bilder/person-${String(idx+1).padStart(2,"0")}.jpg`;a.alt="";a.loading="lazy";avs.appendChild(a)});
+  info.forEach(([name],i)=>{if(i)who.append(" · ");who.append(i?el("i",null,name):name)});
+  txt.append(who,el("p",null,text));box.append(avs,txt);return box;
+}
+function showCard(n){
+  const d=DOORS[n-1],who=sprecherFuer(n);
+  const content=d.s.map((t,j)=>who[j]?sprecherZeile(t,who[j]):el("p",t.startsWith("„")?"say":null,t));
+  if(d.q){const q=el("div","qbox");q.append(el("b",null,"Ermittlungsfrage"),d.q);content.push(q)}
+  if(VOTES[n])content.push(voteBox(n));
+  if(d.finale)content.push(tipsBox());
+  openDialog({kicker:`Akte ${n} von 24`,emoji:d.e,title:d.t,when:d.w,content,
+    img:{src:`bilder/akte-${String(n).padStart(2,"0")}.jpg`,alt:`Illustration zu Akte ${n}: ${d.t}`}});
+}
+function showPersons(){
+  const content=[],inv=PERSONEN.length-3;                               /* die letzten drei sind die Ermittler */
+  PERSONEN.forEach(([name,role,text],i)=>{
+    if(i===0)content.push(el("h3","group","Im Hotel"));
+    if(i===inv)content.push(el("h3","group","Die Ermittler"));
+    const p=el("div","person"),info=el("div"),pic=el("img","portrait");
+    pic.src=`bilder/person-${String(i+1).padStart(2,"0")}.jpg`;pic.alt=`Porträt: ${name.split(",")[0]}`;pic.loading="lazy";pic.decoding="async";
+    p.append(pic,info);
+    info.append(el("b",null,name),el("span",null,role),el("p",null,text));
+    content.push(p);
+  });
+  openDialog({kicker:"Personenkartei",emoji:"🗂️",title:"Die Beteiligten",when:"Landhotel „Silbertanne“, Eschbach",content});
+}
+$("pbtn").onclick=showPersons;
+
+/* ---------- Schriftgröße ---------- */
+const SIZES=[["normal",20],["groß",23],["sehr groß",26]];
+let si=ls.get(FS_KEY,0);if(!SIZES[si])si=0;
+function applySize(){document.documentElement.style.setProperty("--fs",SIZES[si][1]+"px");$("fbtn-t").textContent="Schrift: "+SIZES[si][0]}
+$("fbtn").onclick=()=>{si=(si+1)%SIZES.length;ls.set(FS_KEY,si);applySize()};
+applySize();
+
+/* ---------- Toast ---------- */
+let tt;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)}
+
+/* ---------- Countdown ---------- */
+(()=>{
+  const c=$("countdown");
+  if(isDec&&TODAY.day<24){const l=24-TODAY.day;c.textContent=`Noch ${l} ${l===1?"Tag":"Tage"} bis Heiligabend`}
+  else if(isDec&&TODAY.day<=26)c.textContent="Frohe Weihnachten!";
+  else if(TODAY.month>0&&TODAY.month<11){const n=new Date(),l=Math.ceil((new Date(n.getFullYear(),11,1)-n)/864e5);c.textContent=`Noch ${l} ${l===1?"Tag":"Tage"} bis zur ersten Akte`}
+})();
+
+/* ---------- Vorschau ---------- */
+if(preview){
+  $("previewbar").hidden=false;
+  $("previewtext").textContent="Vorschau: Alle Akten sind geöffnet.";
+  $("resetbtn").onclick=()=>document.querySelectorAll(".slot.open").forEach((s,i)=>setTimeout(()=>{swing(s);s.classList.remove("open")},i*40));
+}
+
+/* ---------- Schnee ---------- */
+(()=>{
+  if(reduceMotion)return;
+  const c=$("snow"),x=c.getContext("2d");
+  let w,h,f,run=false,last=0;
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.min(80,w/14|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+1,s:Math.random()*.5+.25,d:Math.random()*6}))}
+  function paint(k){x.clearRect(0,0,w,h);x.fillStyle="rgba(255,255,255,.7)";x.beginPath();
+    for(const p of f){if(k){p.y+=p.s*k;p.d+=.01*k;p.x+=Math.sin(p.d)*.4*k;if(p.y>h){p.y=-5;p.x=Math.random()*w}}x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,6.3)}x.fill()}
+  const paused=()=>document.hidden||dlg.open;
+  function frame(t){if(paused()){run=false;return}const dt=t-last;if(dt>=15){paint(Math.min(dt/16.7,3));last=t}requestAnimationFrame(frame)}
+  function start(){if(run||paused())return;run=true;last=performance.now();requestAnimationFrame(frame)}
+  addEventListener("resize",()=>{size();paint(0)});
+  document.addEventListener("visibilitychange",start);
+  dlg.addEventListener("close",start);
+  size();paint(0);start();
+})();
+</script>
+</body>
+</html>
