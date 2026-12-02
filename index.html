@@ -64,7 +64,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,7vw,3.8rem);l
 
 .previewbar{margin:28px auto -6px;padding:10px 16px;background:var(--paper);color:var(--ink);border-radius:4px;font-family:var(--type);font-size:.82rem;text-align:center;transform:rotate(.4deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .reset-wrap{text-align:center;margin-top:26px}
-.previewbar button,.reset-wrap button{margin:6px 0 0 8px;font-family:'Lora',serif;font-weight:600;font-size:.8rem;background:var(--night);color:var(--brass2);border:0;border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+.previewbar button{margin:6px 0 0 8px;font-family:'Lora',serif;font-weight:600;font-size:.8rem;background:var(--night);color:var(--brass2);border:0;border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
 
 /* ---------- Ermittlungstafel ---------- */
 .board{position:relative;margin-top:34px;border:14px solid var(--wood);border-radius:6px;padding:26px 20px 26px;
@@ -243,7 +243,7 @@ footer{text-align:center;color:#93a6ac;margin-top:26px;font-size:.8rem}
   <b>Hinweis der Ermittler</b>
   Öffnen Sie jeden Tag eine Akte. Hinter den Türchen 6, 13 und 20 (Adventssonntage) dürfen Sie Ihren Verdacht abgeben: Wer ist der Mörder?
 </aside>
-<div class="reset-wrap"><button id="resetbtn">Alle Türen wieder schließen</button></div>
+<div class="reset-wrap"><button class="btn" id="resetbtn">Alle Türen wieder schließen</button></div>
 <footer>Frohe Weihnachten – und viel Spürsinn!</footer>
 </div>
 
@@ -797,6 +797,7 @@ if(preview){
 $("resetbtn").onclick=()=>{
   opened.clear();if(!preview)ls.set(OPEN_KEY,[]);
   document.querySelectorAll(".slot.open").forEach((s,i)=>setTimeout(()=>{swing(s);s.classList.remove("open")},i*40));
+  if(!preview&&isDec)document.querySelectorAll(".slot")[maxDay-1]?.classList.add("today");
 };
 
 /* ---------- Schnee ---------- */
